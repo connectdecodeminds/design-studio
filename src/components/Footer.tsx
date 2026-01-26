@@ -5,7 +5,7 @@ const socialLinks = [
   { icon: Instagram, href: "#", label: "Instagram" },
   { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Youtube, href: "#", label: "YouTube" },
-  { icon: Mail, href: "mailto:atul@decodeminds.com", label: "Email" },
+  { icon: Mail, href: "mailto:connectdecodeminds@gmail.com", label: "Email" },
 ];
 
 const footerLinks = [
@@ -43,17 +43,17 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <img src={logo} alt="Decode Minds" className="w-12 h-12" />
+              <img src={logo} alt="Decode Minds" className="h-12 w-auto object-contain" />
               <div>
                 <h3 className="font-serif text-xl font-bold text-accent-foreground">Decode Minds</h3>
                 <p className="text-sm text-accent-foreground/70">Revealing your true potential</p>
               </div>
             </div>
             <p className="text-accent-foreground/70 text-sm max-w-xs mb-6">
-              Expert clinical psychology and career guidance for students 
+              Expert clinical psychology and career guidance for students
               and individuals at every stage of life.
             </p>
-            
+
             {/* Social Links */}
             <div className="flex gap-3">
               {socialLinks.map((social) => (

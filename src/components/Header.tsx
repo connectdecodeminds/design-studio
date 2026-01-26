@@ -1,49 +1,62 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/decode-minds-logo.png";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "About Atul", href: "#about" },
-  { label: "App", href: "#app" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Mobile App", href: "/mobile-app" },
 ];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const isActive = (href: string) => {
+    if (href === "/" && location.pathname === "/") return true;
+    if (href !== "/" && location.pathname.startsWith(href)) return true;
+    return false;
+  };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-4">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm h-16 md:h-18 flex items-center">
+      <div className="container mx-auto px-4 w-full">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-2">
-            <img src={logo} alt="Decode Minds" className="h-10 md:h-12 w-auto" />
+          <Link to="/" className="flex items-center gap-2">
+            <img src={logo} alt="Decode Minds" className="h-8 sm:h-10 md:h-12 w-auto" />
             <div className="hidden sm:block">
-              <span className="font-serif text-lg font-bold text-accent">Decode Minds</span>
-              <p className="text-xs text-muted-foreground -mt-1">Revealing your true potential</p>
+              <span className="font-serif text-base sm:text-lg font-bold text-accent">Decode Minds</span>
+              <p className="text-[10px] sm:text-xs text-muted-foreground -mt-1">Revealing your true potential</p>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                to={link.href}
+                className={`text-sm font-medium transition-colors ${isActive(link.href)
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
+                  }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button className="btn-primary rounded-full px-6">
-              Book Consultation
-            </Button>
+            <Link to="/booking">
+              <Button className="btn-primary rounded-full px-6">
+                Book Consultation
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -57,21 +70,26 @@ export function Header() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fade-in">
-            <nav className="flex flex-col gap-4">
+          <div className="md:hidden py-4 border-t border-border animate-fade-in bg-background/95 backdrop-blur-sm">
+            <nav className="flex flex-col gap-3 sm:gap-4">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
-                  className="text-base font-medium text-foreground hover:text-primary transition-colors"
+                  to={link.href}
+                  className={`text-base font-medium transition-colors ${isActive(link.href)
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
+                    }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
-              <Button className="btn-primary rounded-full w-full mt-2">
-                Book Consultation
-              </Button>
+              <Link to="/booking">
+                <Button className="btn-primary rounded-full w-full mt-2">
+                  Book Consultation
+                </Button>
+              </Link>
             </nav>
           </div>
         )}

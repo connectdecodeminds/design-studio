@@ -13,70 +13,54 @@ export function BookingSection() {
   const [userType, setUserType] = useState("");
 
   return (
-    <section id="booking" className="py-20 md:py-28">
+    <section id="booking" className="py-8 sm:py-12 md:py-16 bg-background min-h-[80vh] flex items-center">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            {/* Left - Info */}
-            <div className="space-y-6">
-              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold">
-                Book Your <span className="text-highlight">Session</span>
-              </h2>
-              <p className="text-muted-foreground text-lg">
-                Take the first step towards clarity. Schedule a one-on-one 
-                session with Atul and get personalized guidance.
-              </p>
+        <div className="max-w-2xl mx-auto">
+          {/* Booking Card */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-elevated border border-border">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-accent mb-6 sm:mb-8">
+              Book Your <span className="text-primary">Session</span>
+            </h2>
 
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-soft-teal flex items-center justify-center">
-                    <span className="text-primary font-bold">2</span>
-                  </div>
-                  <span className="text-foreground">2 Tests Included</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-soft-teal flex items-center justify-center">
-                    <span className="text-primary font-bold">90</span>
-                  </div>
-                  <span className="text-foreground">90 Min Session with Atul</span>
-                </div>
+            <div className="space-y-5">
+              <div>
+                <label className="text-sm font-medium mb-2 block text-foreground">I am a...</label>
+                <Select value={userType} onValueChange={setUserType}>
+                  <SelectTrigger className="rounded-xl h-12 border-border">
+                    <SelectValue placeholder="Select your profile" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="student">Student (Class 8-12)</SelectItem>
+                    <SelectItem value="college">College Student</SelectItem>
+                    <SelectItem value="parent">Parent</SelectItem>
+                    <SelectItem value="professional">Working Professional</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
-            </div>
 
-            {/* Right - Form */}
-            <div className="card-elevated p-6 md:p-8">
-              <div className="space-y-4">
-                <div>
-                  <label className="text-sm font-medium mb-2 block">I am a...</label>
-                  <Select value={userType} onValueChange={setUserType}>
-                    <SelectTrigger className="rounded-xl">
-                      <SelectValue placeholder="Select your profile" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="student">Student (Class 8-12)</SelectItem>
-                      <SelectItem value="college">College Student</SelectItem>
-                      <SelectItem value="parent">Parent</SelectItem>
-                      <SelectItem value="professional">Working Professional</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="bg-muted/30 rounded-xl p-4 sm:p-5">
+                <p className="text-sm font-medium mb-3 text-foreground">Includes: 2 Orsts</p>
+                <p className="text-sm text-muted-foreground mb-4">+ 90 Min Session with Atul</p>
 
                 <div className="space-y-3">
-                  <p className="text-sm font-medium">Includes:</p>
-                  <div className="flex items-center gap-2">
-                    <Checkbox id="career" defaultChecked />
-                    <label htmlFor="career" className="text-sm">Career Guidance</label>
+                  <div className="flex items-center gap-3">
+                    <Checkbox id="career" defaultChecked className="border-primary data-[state=checked]:bg-primary" />
+                    <label htmlFor="career" className="text-sm text-foreground cursor-pointer">
+                      Carver
+                    </label>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Checkbox id="pdf" />
-                    <label htmlFor="pdf" className="text-sm">PDF Report</label>
+                  <div className="flex items-center gap-3">
+                    <Checkbox id="pdf" className="border-border" />
+                    <label htmlFor="pdf" className="text-sm text-foreground cursor-pointer">
+                      PDF Report
+                    </label>
                   </div>
                 </div>
-
-                <Button className="btn-primary rounded-full w-full py-6 text-lg mt-4">
-                  Confirm Booking
-                </Button>
               </div>
+
+              <Button className="btn-primary rounded-full w-full py-6 text-base sm:text-lg font-semibold shadow-button hover:shadow-elevated transition-all">
+                Confirm Booking
+              </Button>
             </div>
           </div>
         </div>

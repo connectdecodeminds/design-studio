@@ -21,7 +21,7 @@
     --secondary: 32 85% 55%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 200 20% 96%;
+    --muted: 200 15% 96%;
     --muted-foreground: 200 20% 45%;
 
     --accent: 270 45% 35%;
@@ -30,8 +30,8 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 200 20% 90%;
-    --input: 200 20% 90%;
+    --border: 200 15% 88%;
+    --input: 200 15% 88%;
     --ring: 174 65% 45%;
 
     --radius: 1rem;
@@ -42,16 +42,16 @@
     --purple: 270 45% 35%;
     --soft-teal: 174 40% 95%;
     --soft-orange: 32 70% 95%;
-    
+
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(174 65% 45%) 0%, hsl(32 85% 55%) 100%);
     --gradient-teal: linear-gradient(135deg, hsl(174 65% 45%) 0%, hsl(270 45% 35%) 100%);
     --gradient-hero: linear-gradient(135deg, hsl(174 40% 95%) 0%, hsl(32 70% 95%) 100%);
-    
+
     /* Shadows */
-    --shadow-card: 0 4px 20px -4px hsl(270 45% 35% / 0.08);
+    --shadow-card: 0 2px 8px -2px hsl(200 20% 50% / 0.08);
     --shadow-button: 0 4px 14px -2px hsl(174 65% 45% / 0.35);
-    --shadow-elevated: 0 12px 40px -8px hsl(270 45% 35% / 0.12);
+    --shadow-elevated: 0 8px 24px -4px hsl(200 20% 50% / 0.12);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -119,13 +119,19 @@
     font-family: 'Open Sans', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Playfair Display', serif;
     @apply text-accent;
   }
 }
 
 @layer components {
+
   /* Website buttons - solid, natural look */
   .btn-primary {
     @apply bg-primary text-primary-foreground font-semibold transition-all duration-200 hover:bg-primary/90 hover:shadow-md active:scale-[0.98];
@@ -178,5 +184,29 @@
 
   .likert-disagree {
     @apply bg-secondary text-secondary-foreground;
+  }
+}
+
+@layer utilities {
+
+  /* Utility for fitting sections to window height */
+  .section-fit {
+    @apply min-h-screen flex items-center py-12 md:py-16;
+  }
+
+  /* Scroll Snapping */
+  .snap-container {
+    scroll-snap-type: y mandatory;
+    overflow-y: auto;
+    height: 100vh;
+  }
+
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .text-balance {
+    text-wrap: balance;
   }
 }
