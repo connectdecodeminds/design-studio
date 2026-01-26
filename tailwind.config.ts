@@ -53,7 +53,7 @@ export default {
         },
         teal: "hsl(var(--teal))",
         orange: "hsl(var(--orange))",
-        "deep-purple": "hsl(var(--deep-purple))",
+        purple: "hsl(var(--purple))",
         "soft-teal": "hsl(var(--soft-teal))",
         "soft-orange": "hsl(var(--soft-orange))",
         sidebar: {
