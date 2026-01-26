@@ -21,7 +21,7 @@ export function MobileAppShowcase() {
   const [activeScreen, setActiveScreen] = useState<Screen>("home");
 
   return (
-    <section id="app" className="py-20 md:py-28 bg-muted/30">
+    <section id="app" className="py-20 md:py-28 app-showcase">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 md:mb-16">
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
@@ -47,7 +47,7 @@ export function MobileAppShowcase() {
                 onClick={() => setActiveScreen(screen.id)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   activeScreen === screen.id
-                    ? "btn-gradient text-primary-foreground"
+                    ? "app-btn-gradient text-primary-foreground"
                     : "bg-card border border-border hover:border-primary"
                 }`}
               >
@@ -144,7 +144,7 @@ function LoginScreen() {
         />
       </div>
 
-      <Button className="btn-gradient rounded-full w-full py-5 mb-3">Log In</Button>
+      <Button className="app-btn-gradient rounded-full w-full py-5 mb-3">Log In</Button>
       <button className="text-primary text-sm mb-6">Forgot Password?</button>
       
       <p className="text-sm text-muted-foreground">
@@ -178,7 +178,7 @@ function HomeScreen() {
             <div className="w-0 h-full bg-primary rounded-full" />
           </div>
           <p className="text-sm font-medium mb-3">Holland Codes Assessment</p>
-          <Button className="btn-gradient rounded-full w-full text-sm py-2">Start Now</Button>
+          <Button className="app-btn-gradient rounded-full w-full text-sm py-2">Start Now</Button>
         </div>
 
         <div>
@@ -191,7 +191,7 @@ function HomeScreen() {
               <div key={resource.title} className="card-elevated p-3 text-center">
                 <div className="text-2xl mb-2">{resource.emoji}</div>
                 <p className="text-xs font-medium mb-2">{resource.title}</p>
-                <Button size="sm" className="btn-teal rounded-full text-xs px-4">Start</Button>
+                <Button size="sm" className="app-btn-teal rounded-full text-xs px-4">Start</Button>
               </div>
             ))}
           </div>
@@ -248,7 +248,7 @@ function AssessmentScreen() {
         ))}
       </div>
 
-      <Button className="btn-teal rounded-full w-full mt-6">
+      <Button className="app-btn-teal rounded-full w-full mt-6">
         Next <ChevronRight className="w-4 h-4 ml-1" />
       </Button>
     </div>
@@ -307,7 +307,7 @@ function ReportsScreen() {
         <p className="text-xs text-muted-foreground mb-4">
           Your results indicate a strong inclination towards artistic and creative fields...
         </p>
-        <Button className="btn-teal rounded-full w-full">Download PDF</Button>
+        <Button className="app-btn-teal rounded-full w-full">Download PDF</Button>
       </div>
     </div>
   );

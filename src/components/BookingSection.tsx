@@ -20,7 +20,7 @@ export function BookingSection() {
             {/* Left - Info */}
             <div className="space-y-6">
               <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold">
-                Book Your <span className="text-gradient">Session</span>
+                Book Your <span className="text-highlight">Session</span>
               </h2>
               <p className="text-muted-foreground text-lg">
                 Take the first step towards clarity. Schedule a one-on-one 
@@ -73,7 +73,7 @@ export function BookingSection() {
                   </div>
                 </div>
 
-                <Button className="btn-gradient rounded-full w-full py-6 text-lg mt-4">
+                <Button className="btn-primary rounded-full w-full py-6 text-lg mt-4">
                   Confirm Booking
                 </Button>
               </div>

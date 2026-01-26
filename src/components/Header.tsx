@@ -41,7 +41,7 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button className="btn-gradient rounded-full px-6">
+            <Button className="btn-primary rounded-full px-6">
               Book Consultation
             </Button>
           </div>
@@ -69,7 +69,7 @@ export function Header() {
                   {link.label}
                 </a>
               ))}
-              <Button className="btn-gradient rounded-full w-full mt-2">
+              <Button className="btn-primary rounded-full w-full mt-2">
                 Book Consultation
               </Button>
             </nav>

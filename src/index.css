@@ -126,14 +126,28 @@
 }
 
 @layer components {
-  .btn-gradient {
-    background: var(--gradient-primary);
-    @apply text-white font-semibold shadow-button transition-all duration-300 hover:shadow-elevated hover:scale-[1.02];
+  /* Website buttons - solid, natural look */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-semibold transition-all duration-200 hover:bg-primary/90 hover:shadow-md active:scale-[0.98];
   }
 
-  .btn-teal {
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground font-semibold transition-all duration-200 hover:bg-secondary/90 hover:shadow-md active:scale-[0.98];
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground font-semibold transition-all duration-200 hover:bg-accent/90 hover:shadow-md active:scale-[0.98];
+  }
+
+  /* Mobile app specific gradient buttons (kept separate) */
+  .app-btn-gradient {
+    background: var(--gradient-primary);
+    @apply text-white font-semibold shadow-sm transition-all duration-300 hover:shadow-md hover:scale-[1.02];
+  }
+
+  .app-btn-teal {
     background: var(--gradient-teal);
-    @apply text-white font-semibold shadow-button transition-all duration-300 hover:shadow-elevated;
+    @apply text-white font-semibold shadow-sm transition-all duration-300 hover:shadow-md;
   }
 
   .card-elevated {
@@ -141,15 +155,17 @@
     @apply bg-card rounded-2xl transition-all duration-300 hover:shadow-elevated;
   }
 
-  .text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .text-highlight {
+    @apply text-primary font-bold;
   }
 
   .hero-gradient {
     background: var(--gradient-hero);
+  }
+
+  /* Mobile app showcase container */
+  .app-showcase {
+    @apply bg-gradient-to-br from-soft-teal via-background to-soft-orange;
   }
 
   .likert-agree {

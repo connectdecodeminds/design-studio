@@ -24,7 +24,7 @@ export function Hero() {
             <div className="space-y-4">
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
                 Revealing Your{" "}
-                <span className="text-gradient">True Potential</span>
+                <span className="text-highlight">True Potential</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-lg">
                 Expert Clinical Psychology & Career Guidance for every stage of life. 
@@ -39,7 +39,7 @@ export function Hero() {
               >
                 For Students & Parents
               </Button>
-              <Button className="btn-teal rounded-full px-6">
+              <Button className="btn-primary rounded-full px-6">
                 For Students & Parents
               </Button>
             </div>
@@ -82,7 +82,7 @@ export function Hero() {
               </div>
             </div>
 
-            <Button className="btn-gradient rounded-full w-full py-6 text-lg group">
+            <Button className="btn-primary rounded-full w-full py-6 text-lg group">
               Start Your Journey
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
