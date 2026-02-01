@@ -1,176 +1,268 @@
-import { Award, Brain, Heart, MapPin, Mail, Phone, GraduationCap, Users, Star } from "lucide-react";
+
+import { Award, Brain, Heart, MapPin, Mail, GraduationCap, Users, Star, Target, Compass, Sparkles } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import counselorImage from "@/assets/counselor-atul.png";
+import { useTranslation } from "react-i18next";
 import logo from "@/assets/decode-minds-logo.png";
 
-const credentials = [
-    {
-        icon: Award,
-        title: "Certified Clinician",
-        description: "(Not just a coach)",
-    },
-    {
-        icon: Brain,
-        title: "Neuro-Science Based Approach",
-        description: "Evidence-driven methods",
-    },
-    {
-        icon: Heart,
-        title: "Holistic Life Strategy",
-        description: "Mind, career & wellbeing",
-    },
-];
-
-const stats = [
-    { icon: Users, value: "500+", label: "Clients Helped" },
-    { icon: GraduationCap, value: "1000+", label: "Assessments Conducted" },
-    { icon: Star, value: "4.9/5", label: "Client Satisfaction" },
-];
-
 export default function AboutPage() {
+    const { t } = useTranslation();
+
+    const pillars = [
+        {
+            icon: Award,
+            title: t("aboutPage.cred1"),
+            description: t("aboutPage.cred1Desc"),
+            color: "text-primary",
+            bg: "bg-primary/10"
+        },
+        {
+            icon: Brain,
+            title: t("aboutPage.cred2"),
+            description: t("aboutPage.cred2Desc"),
+            color: "text-accent",
+            bg: "bg-accent/10"
+        },
+        {
+            icon: Heart,
+            title: t("aboutPage.cred3"),
+            description: t("aboutPage.cred3Desc"),
+            color: "text-secondary",
+            bg: "bg-secondary/10"
+        },
+    ];
+
+    const stats = [];
+
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen bg-background">
             <Header />
 
             {/* Hero Section */}
-            <section className="pt-24 pb-12 md:pt-32 md:pb-16 bg-gradient-to-br from-soft-teal via-background to-soft-orange">
+            <section className="relative pt-20 pb-12 md:pt-32 md:pb-20 overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-soft-teal/40 via-white to-soft-orange/30 -z-10" />
+                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 -z-10" />
+
                 <div className="container mx-auto px-4">
-                    <div className="max-w-3xl mx-auto text-center">
-                        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">
-                            About <span className="text-highlight">Decode Minds</span>
+                    <div className="max-w-4xl mx-auto text-center">
+                        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold mb-6 text-accent leading-[1.15] tracking-tight">
+                            {t("aboutPage.heroTitle")}
                         </h1>
-                        <p className="text-base sm:text-lg md:text-xl text-muted-foreground">
-                            Leading provider of Clinical Psychology & Career Guidance services dedicated to revealing human potential.
+                        <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto opacity-90">
+                            {t("aboutPage.heroDesc")}
                         </p>
                     </div>
                 </div>
             </section>
 
-            {/* Main About Section */}
-            <section className="py-12 sm:py-16 md:py-20 lg:py-24">
+            {/* Our Story & Mission Section */}
+            <section className="py-12 md:py-16 relative">
                 <div className="container mx-auto px-4">
-                    <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-                        {/* Left Column - Image & Contact */}
-                        <div className="relative">
-                            <div className="bg-accent rounded-3xl p-8 sm:p-10 md:p-12 shadow-elevated overflow-hidden text-center relative">
-                                {/* Decorative background */}
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -mr-16 -mt-16 blur-3xl opacity-50" />
+                    <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        {/* Left: Organization Showcase */}
+                        <div className="relative order-2 lg:order-1">
+                            <div className="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-elevated border border-border/50 relative overflow-hidden">
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-2xl" />
 
-                                <div className="flex flex-col items-center gap-6 relative z-10">
-                                    <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-3xl bg-white/10 flex items-center justify-center border-4 border-primary/30 shadow-inner">
-                                        <img
-                                            src={logo}
-                                            alt="Decode Minds Logo"
-                                            className="w-24 h-24 sm:w-32 sm:h-32 object-contain"
-                                        />
+                                <div className="flex flex-col items-center text-center space-y-8 relative z-10">
+                                    <div className="w-40 h-40 rounded-3xl bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center p-6 border border-white shadow-inner">
+                                        <img src={logo} alt="Decode Minds" className="w-full h-full object-contain" />
                                     </div>
-                                    <div className="text-accent-foreground">
-                                        <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
-                                            Our Organization
+
+                                    <div className="space-y-4">
+                                        <h3 className="font-serif text-2xl md:text-3xl font-bold text-accent">
+                                            {t("aboutPage.orgTitle")}
                                         </h3>
-                                        <p className="text-primary font-medium mb-4 text-base sm:text-lg uppercase tracking-wider">
-                                            Revealing Your True Potential
+                                        <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
+                                        <p className="text-muted-foreground leading-relaxed italic">
+                                            "{t("common.revealingPotential")}"
                                         </p>
                                     </div>
-                                </div>
 
-                                <div className="mt-8 space-y-4 text-accent-foreground relative z-10 border-t border-white/10 pt-8 max-w-sm mx-auto">
-                                    <div className="flex items-center gap-4 group">
-                                        <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary transition-colors">
-                                            <Mail className="w-5 h-5 text-primary group-hover:text-white" />
+                                    <div className="w-full space-y-4 pt-6 border-t border-border/50">
+                                        <div className="flex items-center gap-4 p-4 bg-muted/50 rounded-2xl hover:bg-muted transition-colors">
+                                            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm">
+                                                <Mail className="w-5 h-5 text-primary" />
+                                            </div>
+                                            <span className="text-sm font-medium">connectdecodeminds@gmail.com</span>
                                         </div>
-                                        <span className="text-sm sm:text-base font-medium">connectdecodeminds@gmail.com</span>
-                                    </div>
-                                    <div className="flex items-center gap-4 group">
-                                        <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary transition-colors">
-                                            <MapPin className="w-5 h-5 text-primary group-hover:text-white" />
-                                        </div>
-                                        <div className="text-left">
-                                            <p className="text-xs font-semibold uppercase tracking-tighter opacity-70">Headquarters</p>
-                                            <span className="text-sm sm:text-base font-medium leading-tight">Nashik, Maharashtra, India</span>
+                                        <div className="flex items-center gap-4 p-4 bg-muted/50 rounded-2xl hover:bg-muted transition-colors">
+                                            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm">
+                                                <MapPin className="w-5 h-5 text-primary" />
+                                            </div>
+                                            <div className="text-left">
+                                                <p className="text-[10px] font-bold text-primary uppercase tracking-tighter">Nashik, India</p>
+                                                <span className="text-sm font-medium">Headquarters</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Right Column - Story */}
-                        <div className="space-y-8 sm:space-y-10">
-                            <div>
-                                <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 leading-tight">
-                                    Our <span className="text-gradient">Story</span>
+                        {/* Right: The Narrative */}
+                        <div className="space-y-10 order-1 lg:order-2">
+                            <div className="space-y-6">
+                                <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-accent leading-tight">
+                                    {t("aboutPage.storyTitle")}
                                 </h2>
-                                <div className="space-y-6 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
-                                    <p>
-                                        Decode Minds was established with a singular vision: to bridge the gap between scientific psychological insights and practical career development.
-                                    </p>
-                                    <p>
-                                        Our organization brings together years of clinical expertise and educational guidance to create a holistic ecosystem for mental wellbeing and professional success.
-                                    </p>
-                                    <p>
-                                        We specialize in neuro-science based approaches to counseling and career planning, ensuring that every individual who engages with us receives evidence-backed, personalized support that honors their unique psychological profile.
-                                    </p>
+                                <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
+                                    <p>{t("aboutPage.p1")}</p>
+                                    <p>{t("aboutPage.p2")}</p>
+                                    <p>{t("aboutPage.p3")}</p>
                                 </div>
                             </div>
 
-                            <Link to="/booking">
-                                <Button className="btn-primary rounded-full px-8 sm:px-12 py-6 sm:py-7 text-lg sm:text-xl w-full sm:w-auto shadow-button hover:shadow-elevated transition-all hover:scale-105 active:scale-95">
-                                    Start Your Growth Journey
-                                </Button>
-                            </Link>
+                            <div className="grid sm:grid-cols-2 gap-6">
+                                <div className="bg-primary/5 p-6 rounded-3xl border border-primary/10">
+                                    <Target className="w-8 h-8 text-primary mb-4" />
+                                    <h4 className="font-bold text-accent mb-2">{t("aboutPage.visionTitle")}</h4>
+                                    <p className="text-sm text-muted-foreground italic">{t("aboutPage.visionDesc")}</p>
+                                </div>
+                                <div className="bg-secondary/5 p-6 rounded-3xl border border-secondary/10">
+                                    <Compass className="w-8 h-8 text-secondary mb-4" />
+                                    <h4 className="font-bold text-accent mb-2">Our Method</h4>
+                                    <p className="text-sm text-muted-foreground italic">Scientific assessments paired with empathetic human counseling.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Stats Section */}
-            <section className="py-12 sm:py-16 md:py-20 bg-muted/30">
+            <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+                <div className="absolute top-1/2 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-x-1/2" />
+
                 <div className="container mx-auto px-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto">
-                        {stats.map((stat, index) => (
+                    <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+                        {/* Image Side */}
+                        <div className="w-full lg:w-[45%] relative">
+                            <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl z-10 group">
+                                <img
+                                    src="https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg"
+                                    alt="Atul Agrawal - Lead Expert"
+                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                                    <div className="text-white space-y-2">
+                                        <p className="font-bold text-lg">Atul Agrawal</p>
+                                        <p className="text-sm opacity-90">Decoding Minds since 2018</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Decorative Frame */}
+                            <div className="absolute -inset-4 border-2 border-primary/20 rounded-[3.5rem] -z-10 translate-x-2 translate-y-2" />
+
+                            {/* Experience Badge */}
+                            <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-3xl shadow-elevated z-20 border border-border animate-bounce-slow">
+                                <div className="text-center">
+                                    <div className="text-3xl font-bold text-primary">7+</div>
+                                    <div className="text-[10px] uppercase tracking-widest font-bold text-accent">Years Experience</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Content Side */}
+                        <div className="w-full lg:w-[55%] space-y-10">
+                            <div className="space-y-6">
+                                <div className="space-y-2">
+                                    <div className="flex items-center gap-2 text-primary">
+                                        <div className="w-8 h-[2px] bg-primary" />
+                                        <span className="text-sm font-bold uppercase tracking-widest">{t("aboutPage.founderTitle")}</span>
+                                    </div>
+                                    <h2 className="font-serif text-4xl md:text-5xl font-bold text-accent leading-tight">
+                                        Atul Agrawal
+                                    </h2>
+                                    <p className="text-xl font-medium text-primary/80">{t("aboutPage.founderRole")}</p>
+                                </div>
+
+                                <div className="flex flex-wrap gap-3">
+                                    <span className="px-4 py-1.5 bg-muted rounded-full text-xs font-bold text-accent border border-border flex items-center gap-2">
+                                        <Award className="w-3 h-3 text-primary" /> {t("aboutPage.badge1")}
+                                    </span>
+                                    <span className="px-4 py-1.5 bg-muted rounded-full text-xs font-bold text-accent border border-border flex items-center gap-2">
+                                        <GraduationCap className="w-3 h-3 text-primary" /> {t("aboutPage.badge2")}
+                                    </span>
+                                    <span className="px-4 py-1.5 bg-muted rounded-full text-xs font-bold text-accent border border-border flex items-center gap-2">
+                                        <Target className="w-3 h-3 text-primary" /> {t("aboutPage.badge3")}
+                                    </span>
+                                </div>
+
+                                <div className="space-y-6">
+                                    <p className="text-lg text-muted-foreground leading-relaxed italic border-l-4 border-secondary/30 pl-6">
+                                        "{t("aboutPage.founderPhilosophy")}"
+                                    </p>
+                                    <p className="text-lg text-muted-foreground leading-relaxed">
+                                        {t("aboutPage.founderBio")}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-wrap gap-6 items-center pt-4">
+                                <Link to="/booking">
+                                    <Button className="btn-primary rounded-full px-10 py-7 text-lg shadow-button hover:shadow-elevated transition-all hover:scale-105 active:scale-95">
+                                        {t("common.bookCall")}
+                                    </Button>
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Core Pillars / Why Us */}
+            <section className="py-24 md:py-32 bg-muted/30">
+                <div className="container mx-auto px-4">
+                    <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+                        <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-accent mb-6">
+                            {t("aboutPage.whyTitle")}
+                        </h2>
+                        <div className="w-20 h-1 bg-secondary mx-auto rounded-full" />
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8">
+                        {pillars.map((pillar, index) => (
                             <div
-                                key={stat.label}
-                                className="bg-white rounded-2xl p-6 sm:p-8 text-center animate-fade-in shadow-sm hover:shadow-md transition-all border border-border/50"
-                                style={{ animationDelay: `${index * 0.1}s` }}
+                                key={index}
+                                className="bg-white p-10 rounded-[2.5rem] shadow-card border border-border/50 hover:shadow-elevated transition-all duration-500 group"
                             >
-                                <stat.icon className="w-10 h-10 sm:w-12 sm:h-12 text-primary mx-auto mb-4" />
-                                <div className="font-serif text-3xl sm:text-4xl font-bold text-accent mb-1">{stat.value}</div>
-                                <div className="text-sm font-medium uppercase tracking-widest text-muted-foreground">{stat.label}</div>
+                                <div className={`w-16 h-16 rounded-2xl ${pillar.bg} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform`}>
+                                    <pillar.icon className={`w-8 h-8 ${pillar.color}`} />
+                                </div>
+                                <h3 className="font-serif text-xl font-bold text-accent mb-4">
+                                    {pillar.title}
+                                </h3>
+                                <p className="text-muted-foreground leading-relaxed">
+                                    {pillar.description}
+                                </p>
                             </div>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* Credentials Section */}
-            <section className="py-12 sm:py-16 md:py-20">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold mb-8 sm:mb-12 text-center">
-                            Why Choose <span className="text-gradient">Decode Minds?</span>
-                        </h2>
+            {/* Final CTA */}
+            <section className="py-24 md:py-32 bg-gray-50 relative overflow-hidden border-t border-border/50">
+                <div className="container mx-auto px-4 relative z-10 text-center">
+                    <div className="max-w-4xl mx-auto space-y-8">
+                        <div className="space-y-4">
+                            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-accent leading-tight">
+                                Ready to Reveal Your Potential?
+                            </h2>
+                            <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+                                Start your journey towards scientific mental and career guidance today.
+                            </p>
+                        </div>
 
-                        <div className="grid gap-6 sm:gap-8">
-                            {credentials.map((credential, index) => (
-                                <div
-                                    key={credential.title}
-                                    className="card-elevated p-6 sm:p-8 flex items-start gap-4 sm:gap-6 animate-fade-in"
-                                    style={{ animationDelay: `${index * 0.1}s` }}
-                                >
-                                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-soft-teal flex items-center justify-center flex-shrink-0">
-                                        <credential.icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
-                                    </div>
-                                    <div>
-                                        <h4 className="font-semibold text-lg sm:text-xl text-accent mb-2">
-                                            {credential.title}
-                                        </h4>
-                                        <p className="text-sm sm:text-base text-muted-foreground">{credential.description}</p>
-                                    </div>
-                                </div>
-                            ))}
+                        <div className="pt-4">
+                            <Link to="/booking">
+                                <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-10 py-7 text-lg shadow-lg hover:shadow-xl transition-all hover:scale-105 active:scale-95 font-bold">
+                                    {t("aboutPage.startJourney")}
+                                </Button>
+                            </Link>
                         </div>
                     </div>
                 </div>

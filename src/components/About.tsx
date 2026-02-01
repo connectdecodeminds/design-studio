@@ -36,7 +36,7 @@ export function About() {
                     Decode Minds
                   </h3>
                   <p className="text-primary font-medium text-base sm:text-lg">
-                    Revealing Your True Potential
+                    Revealing your true potential
                   </p>
                 </div>
                 <p className="text-white/70 text-sm max-w-xs mx-auto">

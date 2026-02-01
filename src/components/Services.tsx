@@ -1,107 +1,75 @@
-import { ArrowRight, Brain, GraduationCap, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Brain, GraduationCap, Heart, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/decode-minds-logo.png";
-
-const services = [
-  {
-    icon: logo,
-    isCustomIcon: true,
-    title: "Personal & Clinical Counseling",
-    description: "Anxiety, Relationships, Life Transitions",
-    items: ["Anxiety Management", "Relationship Issues", "Life Transitions"],
-    color: "primary",
-    cta: "Heal & Grow",
-  },
-  {
-    icon: GraduationCap,
-    title: "Student & Career Guidance",
-    description: "Science vs. Commerce vs. Arts",
-    items: ["Stream Selection", "Career Planning", "College Guidance"],
-    color: "secondary",
-    cta: "Find Your Path",
-  },
-  {
-    icon: Brain,
-    title: "Holland Codes Aptitude Test",
-    description: "Discover your personality type",
-    items: ["Scientific Assessment", "Detailed Report", "Career Matching"],
-    color: "accent",
-    cta: "Take the Test",
-  },
-  {
-    icon: Sparkles,
-    title: "Exam Anxiety & Performance",
-    description: "Build confidence for exams",
-    items: ["Stress Management", "Study Techniques", "Performance Psychology"],
-    color: "primary",
-    cta: "Build Confidence",
-  },
-];
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export function Services() {
+  const { t } = useTranslation();
+
+  const services = [
+    {
+      icon: GraduationCap,
+      title: t("services.careerTitle"),
+      description: t("services.careerDesc"),
+      color: "primary",
+      cta: t("services.findPath"),
+    },
+    {
+      icon: Heart,
+      title: t("services.mentalTitle"),
+      description: t("services.mentalDesc"),
+      color: "accent",
+      cta: t("services.healGrow"),
+    },
+    {
+      icon: Coins,
+      title: t("services.financialTitle"),
+      description: t("services.financialDesc"),
+      color: "secondary",
+      cta: t("services.secureFuture"),
+    },
+    {
+      icon: Brain,
+      title: t("services.parentingTitle"),
+      description: t("services.parentingDesc"),
+      color: "primary",
+      cta: t("services.nurtureGrowth"),
+    },
+  ];
+
   return (
-    <section id="services" className="py-8 sm:py-12 md:py-16 bg-white min-h-[70vh] flex items-center">
-      <div className="container mx-auto px-4 max-w-7xl">
-        {/* About Us Title */}
-        <div className="text-center mb-8 sm:mb-12">
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-accent">
-            About Us
+    <section id="services" className="py-16 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-4">
+            {t("services.title")}
           </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            {t("services.subtitle")}
+          </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="bg-white rounded-2xl p-5 sm:p-6 flex flex-col shadow-card hover:shadow-elevated transition-all duration-300 animate-fade-in border border-border/50"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="bg-white rounded-2xl p-6 border border-border/50 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group"
             >
-              {/* Icon */}
-              <div className="mb-4 sm:mb-5">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto">
-                  <div
-                    className={`w-full h-full rounded-2xl flex items-center justify-center p-3 ${service.color === "primary"
-                      ? "bg-soft-teal"
-                      : service.color === "secondary"
-                        ? "bg-soft-orange"
-                        : "bg-muted"
-                      }`}
-                  >
-                    {service.isCustomIcon ? (
-                      <img src={service.icon as string} alt="" className="w-full h-full object-contain" />
-                    ) : (
-                      <service.icon
-                        className={`w-8 h-8 sm:w-10 sm:h-10 ${service.color === "primary"
-                          ? "text-primary"
-                          : service.color === "secondary"
-                            ? "text-secondary"
-                            : "text-accent"
-                          }`}
-                      />
-                    )}
-                  </div>
-                </div>
+              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-colors ${service.color === "primary" ? "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white" :
+                service.color === "secondary" ? "bg-secondary/10 text-secondary group-hover:bg-secondary group-hover:text-white" :
+                  "bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white"
+                }`}>
+                <service.icon className="w-8 h-8" />
               </div>
 
-              <h3 className="font-serif text-lg sm:text-xl font-bold mb-2 text-accent text-center">{service.title}</h3>
-              <p className="text-muted-foreground text-xs sm:text-sm mb-4 text-center">{service.description}</p>
+              <h3 className="font-serif text-lg font-bold mb-2 text-accent">{service.title}</h3>
+              <p className="text-sm text-muted-foreground mb-6 flex-grow">{service.description}</p>
 
-              <ul className="space-y-2 mb-5 sm:mb-6 flex-grow">
-                {service.items.map((item) => (
-                  <li key={item} className="text-xs sm:text-sm text-foreground flex items-start gap-2">
-                    <span className="w-1 h-1 rounded-full bg-primary mt-1.5 flex-shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <Button
-                variant="outline"
-                className="rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all w-full text-sm sm:text-base py-5"
-              >
-                {service.cta}
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
+              <Link to="/services" className="w-full">
+                <Button variant="outline" className="w-full rounded-full group-hover:border-primary group-hover:text-primary">
+                  {service.cta} <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </Link>
             </div>
           ))}
         </div>

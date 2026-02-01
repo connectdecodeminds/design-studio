@@ -1,19 +1,26 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/decode-minds-logo.png";
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Mobile App", href: "/mobile-app" },
-];
+import { useTranslation } from "react-i18next";
 
 export function Header() {
+  const { t, i18n } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+
+  const toggleLanguage = () => {
+    const newLang = i18n.language === "en" ? "hi" : "en";
+    i18n.changeLanguage(newLang);
+  };
+
+  const navLinks = [
+    { label: t("nav.home"), href: "/" },
+    { label: t("nav.services"), href: "/services" },
+    { label: t("nav.about"), href: "/about" },
+    { label: t("nav.mobileApp"), href: "/mobile-app" },
+  ];
 
   const isActive = (href: string) => {
     if (href === "/" && location.pathname === "/") return true;
@@ -50,22 +57,42 @@ export function Header() {
             ))}
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
+          {/* CTA & Language Switcher */}
+          <div className="hidden md:flex items-center gap-4">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 text-accent hover:text-primary"
+            >
+              <Globe size={18} />
+              <span className="font-bold">{i18n.language === "en" ? "HI" : "EN"}</span>
+            </Button>
             <Link to="/booking">
-              <Button className="btn-primary rounded-full px-6">
-                Book Consultation
+              <Button className="btn-primary rounded-full px-6 whitespace-nowrap">
+                {t("common.bookCall")}
               </Button>
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile Actions */}
+          <div className="flex items-center gap-2 md:hidden">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 text-accent"
+            >
+              <Globe size={18} />
+              <span className="font-bold">{i18n.language === "en" ? "HI" : "EN"}</span>
+            </Button>
+            <button
+              className="p-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
@@ -87,7 +114,7 @@ export function Header() {
               ))}
               <Link to="/booking">
                 <Button className="btn-primary rounded-full w-full mt-2">
-                  Book Consultation
+                  {t("common.bookCall")}
                 </Button>
               </Link>
             </nav>

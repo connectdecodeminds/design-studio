@@ -1,54 +1,38 @@
 import { Award, Brain, Heart, Users, Star, TrendingUp } from "lucide-react";
-
-const features = [
-    {
-        icon: Award,
-        title: "Certified Clinician",
-        description: "(Not just a coach)",
-        color: "primary",
-    },
-    {
-        icon: Brain,
-        title: "Neuro-Science Based Approach",
-        description: "Evidence-driven methods",
-        color: "secondary",
-    },
-    {
-        icon: Heart,
-        title: "Holistic Life Strategy",
-        description: "Mind, career & wellbeing",
-        color: "accent",
-    },
-    {
-        icon: Users,
-        title: "500+ Students Guided",
-        description: "Proven track record",
-        color: "primary",
-    },
-    {
-        icon: Star,
-        title: "4.9/5 Client Satisfaction",
-        description: "Highly rated services",
-        color: "secondary",
-    },
-    {
-        icon: TrendingUp,
-        title: "Personalized Action Plans",
-        description: "Tailored to your needs",
-        color: "accent",
-    },
-];
+import { useTranslation } from "react-i18next";
 
 export function WhyChooseUs() {
+    const { t } = useTranslation();
+
+    const features = [
+        {
+            icon: Brain,
+            title: t("whyChooseUs.scientificTitle"),
+            description: t("whyChooseUs.scientificDesc"),
+            color: "primary",
+        },
+        {
+            icon: Heart,
+            title: t("whyChooseUs.holisticTitle"),
+            description: t("whyChooseUs.holisticDesc"),
+            color: "secondary",
+        },
+        {
+            icon: Award,
+            title: t("whyChooseUs.expertTitle"),
+            description: t("whyChooseUs.expertDesc"),
+            color: "accent",
+        },
+    ];
     return (
         <section className="py-8 sm:py-12 md:py-16 bg-gradient-to-br from-soft-teal/30 via-white to-soft-orange/30 min-h-[60vh] flex items-center">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-10 sm:mb-14">
                     <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-4">
-                        Why Choose <span className="text-primary">Decode Minds?</span>
+                        {t("whyChooseUs.title")}
                     </h2>
                     <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-                        Professional guidance backed by clinical expertise and a genuine passion for helping you discover your true potential
+                        {t("whyChooseUs.subtitle")}
                     </p>
                 </div>
 
@@ -78,7 +62,7 @@ export function WhyChooseUs() {
                                     />
                                 </div>
                                 <div className="flex-1">
-                                    <h3 className="font-serif text-lg sm:text-xl font-bold text-accent mb-1 group-hover:text-primary transition-colors">
+                                    <h3 className="font-serif text-base sm:text-lg font-bold text-accent mb-1 group-hover:text-primary transition-colors">
                                         {feature.title}
                                     </h3>
                                     <p className="text-sm sm:text-base text-muted-foreground">

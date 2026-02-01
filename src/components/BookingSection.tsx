@@ -1,68 +1,57 @@
-import { useState } from "react";
+import { ArrowRight, Calendar, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export function BookingSection() {
-  const [userType, setUserType] = useState("");
+  const { t } = useTranslation();
 
   return (
-    <section id="booking" className="py-8 sm:py-12 md:py-16 bg-background min-h-[80vh] flex items-center">
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto">
-          {/* Booking Card */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-elevated border border-border">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-accent mb-6 sm:mb-8">
-              Book Your <span className="text-primary">Session</span>
+    <section id="booking" className="py-16 md:py-24 bg-gradient-to-br from-soft-teal/20 via-white to-soft-orange/20 relative overflow-hidden">
+      {/* Decorative Circles */}
+      <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute bottom-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-xl border border-border/50 max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+
+          <div className="flex-1 text-center md:text-left space-y-6">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-accent">
+              {t("bookingSection.title")}
             </h2>
-
-            <div className="space-y-5">
-              <div>
-                <label className="text-sm font-medium mb-2 block text-foreground">I am a...</label>
-                <Select value={userType} onValueChange={setUserType}>
-                  <SelectTrigger className="rounded-xl h-12 border-border">
-                    <SelectValue placeholder="Select your profile" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="student">Student (Class 8-12)</SelectItem>
-                    <SelectItem value="college">College Student</SelectItem>
-                    <SelectItem value="parent">Parent</SelectItem>
-                    <SelectItem value="professional">Working Professional</SelectItem>
-                  </SelectContent>
-                </Select>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              {t("bookingSection.subtitle")}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <Link to="/booking">
+                <Button size="lg" className="btn-primary rounded-full px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all w-full sm:w-auto">
+                  {t("common.bookCall")} <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
+              <div className="flex flex-col gap-2">
+                <a href="tel:+917020555468" className="w-full sm:w-auto">
+                  <Button variant="outline" size="lg" className="rounded-full px-6 py-6 text-base border-2 w-full hover:bg-gray-50 justify-start">
+                    <Phone className="mr-2 w-5 h-5 text-primary" /> +91 70205 55468
+                  </Button>
+                </a>
               </div>
-
-              <div className="bg-muted/30 rounded-xl p-4 sm:p-5">
-                <p className="text-sm font-medium mb-3 text-foreground">Includes: 2 Orsts</p>
-                <p className="text-sm text-muted-foreground mb-4">+ 90 Min Session with Atul</p>
-
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <Checkbox id="career" defaultChecked className="border-primary data-[state=checked]:bg-primary" />
-                    <label htmlFor="career" className="text-sm text-foreground cursor-pointer">
-                      Carver
-                    </label>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Checkbox id="pdf" className="border-border" />
-                    <label htmlFor="pdf" className="text-sm text-foreground cursor-pointer">
-                      PDF Report
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <Button className="btn-primary rounded-full w-full py-6 text-base sm:text-lg font-semibold shadow-button hover:shadow-elevated transition-all">
-                Confirm Booking
-              </Button>
             </div>
           </div>
+
+          <div className="relative w-full md:w-1/3 aspect-square max-w-[300px] md:max-w-none">
+            <div className="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-full opacity-10 blur-2xl animate-pulse" />
+            <div className="relative bg-white rounded-3xl p-6 shadow-card h-full flex flex-col items-center justify-center text-center border border-border/50">
+              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
+                <Calendar className="w-8 h-8" />
+              </div>
+              <h3 className="font-bold text-lg mb-2">{t("bookingSection.nextAvailable")}</h3>
+              <p className="text-muted-foreground mb-4">{t("bookingSection.slotsFast")}</p>
+              <div className="text-sm font-semibold text-green-600 bg-green-50 px-3 py-1 rounded-full">
+                {t("bookingSection.slotsLeft")}
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
