@@ -1,0 +1,8 @@
+﻿D:\code\design-studio\src\assets\counselor-atul.png
+D:\code\design-studio\src\assets\decode-minds-logo.png
+D:\code\design-studio\src\assets\hero-decoration.png
+D:\code\design-studio\src\assets\slide-1.png
+D:\code\design-studio\src\assets\slide-2.png
+D:\code\design-studio\src\assets\slide-3.png
+D:\code\design-studio\src\assets\slide-4.png
+D:\code\design-studio\src\assets\slide-5.png

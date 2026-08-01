@@ -1,5 +1,5 @@
-
-import { Award, Brain, Heart, MapPin, Mail, GraduationCap, Users, Star, Target, Compass, Sparkles } from "lucide-react";
+import { Helmet } from "react-helmet-async";
+import { Award, Brain, Heart, MapPin, Mail, GraduationCap, Target, Compass } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -38,6 +38,10 @@ export default function AboutPage() {
 
     return (
         <div className="min-h-screen bg-background">
+            <Helmet>
+                <title>About Decode Minds | Our Story, Mission &amp; Expert Psychology Team</title>
+                <meta name="description" content="Learn about Decode Minds — a premier psychology and career counselling organisation in Nashik, India. Discover our evidence-based methodology, certified psychologists, and commitment to revealing your true potential." />
+            </Helmet>
             <Header />
 
             {/* Hero Section */}
@@ -93,8 +97,8 @@ export default function AboutPage() {
                                                 <MapPin className="w-5 h-5 text-primary" />
                                             </div>
                                             <div className="text-left">
-                                                <p className="text-[10px] font-bold text-primary uppercase tracking-tighter">Nashik, India</p>
                                                 <span className="text-sm font-medium">Headquarters</span>
+                                                <p className="text-[10px] font-bold text-primary uppercase tracking-tighter">Nashik, India</p>
                                             </div>
                                         </div>
                                     </div>
@@ -116,15 +120,17 @@ export default function AboutPage() {
                             </div>
 
                             <div className="grid sm:grid-cols-2 gap-6">
-                                <div className="bg-primary/5 p-6 rounded-3xl border border-primary/10">
-                                    <Target className="w-8 h-8 text-primary mb-4" />
-                                    <h4 className="font-bold text-accent mb-2">{t("aboutPage.visionTitle")}</h4>
-                                    <p className="text-sm text-muted-foreground italic">{t("aboutPage.visionDesc")}</p>
+                                <div className="bg-gradient-to-br from-primary/10 to-primary/5 p-8 rounded-3xl border border-primary/20 shadow-sm hover:shadow-md transition-all group relative overflow-hidden h-full">
+                                    <div className="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform" />
+                                    <Target className="w-10 h-10 text-primary mb-6" />
+                                    <h4 className="font-serif text-xl font-bold text-accent mb-3">{t("aboutPage.visionTitle")}</h4>
+                                    <p className="text-sm text-muted-foreground italic leading-relaxed">{t("aboutPage.visionDesc")}</p>
                                 </div>
-                                <div className="bg-secondary/5 p-6 rounded-3xl border border-secondary/10">
-                                    <Compass className="w-8 h-8 text-secondary mb-4" />
-                                    <h4 className="font-bold text-accent mb-2">Our Method</h4>
-                                    <p className="text-sm text-muted-foreground italic">Scientific assessments paired with empathetic human counseling.</p>
+                                <div className="bg-gradient-to-br from-secondary/10 to-secondary/5 p-8 rounded-3xl border border-secondary/20 shadow-sm hover:shadow-md transition-all group relative overflow-hidden h-full">
+                                    <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform" />
+                                    <Compass className="w-10 h-10 text-secondary mb-6" />
+                                    <h4 className="font-serif text-xl font-bold text-accent mb-3">Our Method</h4>
+                                    <p className="text-sm text-muted-foreground italic leading-relaxed">We pair scientifically validated psychometric assessments with deeply empathetic human counselling to unlock clarity and drive actionable transformation.</p>
                                 </div>
                             </div>
                         </div>
@@ -142,12 +148,12 @@ export default function AboutPage() {
                             <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl z-10 group">
                                 <img
                                     src="https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg"
-                                    alt="Atul Agrawal - Lead Expert"
+                                    alt={`${t("aboutPage.founderName")} - Lead Expert`}
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
                                     <div className="text-white space-y-2">
-                                        <p className="font-bold text-lg">Atul Agrawal</p>
+                                        <p className="font-bold text-lg">{t("aboutPage.founderName")}</p>
                                         <p className="text-sm opacity-90">Decoding Minds since 2018</p>
                                     </div>
                                 </div>
@@ -159,7 +165,7 @@ export default function AboutPage() {
                             {/* Experience Badge */}
                             <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-3xl shadow-elevated z-20 border border-border animate-bounce-slow">
                                 <div className="text-center">
-                                    <div className="text-3xl font-bold text-primary">7+</div>
+                                    <div className="text-3xl font-bold text-primary">5+</div>
                                     <div className="text-[10px] uppercase tracking-widest font-bold text-accent">Years Experience</div>
                                 </div>
                             </div>
@@ -174,7 +180,7 @@ export default function AboutPage() {
                                         <span className="text-sm font-bold uppercase tracking-widest">{t("aboutPage.founderTitle")}</span>
                                     </div>
                                     <h2 className="font-serif text-4xl md:text-5xl font-bold text-accent leading-tight">
-                                        Atul Agrawal
+                                        {t("aboutPage.founderName")}
                                     </h2>
                                     <p className="text-xl font-medium text-primary/80">{t("aboutPage.founderRole")}</p>
                                 </div>
@@ -227,9 +233,9 @@ export default function AboutPage() {
                         {pillars.map((pillar, index) => (
                             <div
                                 key={index}
-                                className="bg-white p-10 rounded-[2.5rem] shadow-card border border-border/50 hover:shadow-elevated transition-all duration-500 group"
+                                className="bg-white p-10 rounded-[2.5rem] shadow-card border border-border/50 hover:shadow-elevated transition-all duration-500 group text-center"
                             >
-                                <div className={`w-16 h-16 rounded-2xl ${pillar.bg} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform`}>
+                                <div className={`w-16 h-16 rounded-2xl ${pillar.bg} flex items-center justify-center mb-8 mx-auto group-hover:scale-110 transition-transform`}>
                                     <pillar.icon className={`w-8 h-8 ${pillar.color}`} />
                                 </div>
                                 <h3 className="font-serif text-xl font-bold text-accent mb-4">
@@ -253,7 +259,7 @@ export default function AboutPage() {
                                 Ready to Reveal Your Potential?
                             </h2>
                             <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                                Start your journey towards scientific mental and career guidance today.
+                                Embark on a transformative journey toward expert psychological clarity and data-driven career empowerment today.
                             </p>
                         </div>
 

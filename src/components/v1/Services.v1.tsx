@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 const services = [
   {
     icon: Heart,
-    title: "Personal & Clinical Counseling",
+    title: "Personal & Clinical Counselling",
     description: "Anxiety, Relationships, Life Transitions",
     items: ["Anxiety Management", "Relationship Issues", "Life Transitions"],
     color: "primary",
@@ -52,18 +52,18 @@ export function Services() {
                 <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto">
                   <div
                     className={`w-full h-full rounded-2xl flex items-center justify-center ${service.color === "primary"
-                        ? "bg-soft-teal"
-                        : service.color === "secondary"
-                          ? "bg-soft-orange"
-                          : "bg-muted"
+                      ? "bg-soft-teal"
+                      : service.color === "secondary"
+                        ? "bg-soft-orange"
+                        : "bg-muted"
                       }`}
                   >
                     <service.icon
                       className={`w-8 h-8 sm:w-10 sm:h-10 ${service.color === "primary"
-                          ? "text-primary"
-                          : service.color === "secondary"
-                            ? "text-secondary"
-                            : "text-accent"
+                        ? "text-primary"
+                        : service.color === "secondary"
+                          ? "text-secondary"
+                          : "text-accent"
                         }`}
                     />
                   </div>

@@ -1,0 +1,66 @@
+    const getArtsCareerSuggestions = (overallPercentage: number) => {
+        if (overallPercentage >= 80) {
+            return [
+                {
+                    title: language === 'hi' ? 'कानून और न्यायपालिका' : 'Law & Judiciary',
+                    what: language === 'hi' ? 'BA LLB, कॉर्पोरेट वकील, न्यायाधीश' : 'BA LLB, Corporate Lawyer, Judge',
+                    where: language === 'hi' ? 'NLU (CLAT), सिम्बायोसिस, शीर्ष कानून कॉलेज' : 'NLU (CLAT), Symbiosis, Top Law Colleges',
+                    next: language === 'hi' ? 'CLAT/कानून प्रवेश परीक्षा के लिए तैयारी शुरू करें' : 'Start prep for CLAT/Law Entrance'
+                },
+                {
+                    title: language === 'hi' ? 'मनोविज्ञान और परामर्श' : 'Psychology & Counselling',
+                    what: language === 'hi' ? 'नैदानिक ​​मनोवैज्ञानिक, परामर्शदाता, एचआर' : 'Clinical Psychologist, Counsellor, HR',
+                    where: language === 'hi' ? 'TISS, दिल्ली विश्वविद्यालय, निमहंस (बाद में)' : 'TISS, Delhi University, NIMHANS (later)',
+                    next: language === 'hi' ? 'मनोविज्ञान विषयों का पता लगाएं' : 'Explore Psychology subjects'
+                },
+                {
+                    title: language === 'hi' ? 'सिविल सेवा और नीति' : 'Civil Services & Policy',
+                    what: language === 'hi' ? 'IAS, IPS, IFS, सार्वजनिक नीति विशेषज्ञ' : 'IAS, IPS, IFS, Public Policy Expert',
+                    where: language === 'hi' ? 'BA (इतिहास/राजनीति) + यूपीएससी की तैयारी' : 'BA (History/Polity) + UPSC Prep',
+                    next: language === 'hi' ? 'मजबूत सामान्य ज्ञान पढ़ने की आदत डालें' : 'Build strong GK reading habit'
+                }
+            ];
+        } else if (overallPercentage >= 60) {
+            return [
+                {
+                    title: language === 'hi' ? 'मीडिया और पत्रकारिता' : 'Media & Journalism',
+                    what: language === 'hi' ? 'पत्रकार, समाचार एंकर, सामग्री लेखक' : 'Journalist, News Anchor, Content Writer',
+                    where: language === 'hi' ? 'मीडिया स्कूल, मास कम्युनिकेशन कॉलेज' : 'Media Schools, Mass Comm Colleges',
+                    next: language === 'hi' ? 'लिखना और ब्लॉगिंग शुरू करें' : 'Start writing and blogging'
+                },
+                {
+                    title: language === 'hi' ? 'डिजाइन और रचनात्मक कला' : 'Design & Creative Arts',
+                    what: language === 'hi' ? 'ग्राफिक डिजाइनर, फैशन डिजाइन, एनिमेशन' : 'Graphic Designer, Fashion Design, Animation',
+                    where: language === 'hi' ? 'NID, NIFT, निजी डिजाइन स्कूल' : 'NID, NIFT, Private Design Schools',
+                    next: language === 'hi' ? 'डिजाइन पोर्टफोलियो बनाना शुरू करें' : 'Start building design portfolio'
+                },
+                {
+                    title: language === 'hi' ? 'शिक्षण और शिक्षा' : 'Teaching & Education',
+                    what: language === 'hi' ? 'स्कूल शिक्षक, प्रोफेसर, शोधकर्ता' : 'School Teacher, Professor, Researcher',
+                    where: language === 'hi' ? 'B.Ed, एम.ए., नेट/सेट' : 'B.Ed, M.A., NET/SET',
+                    next: language === 'hi' ? 'पसंदीदा विषय में गहराई से उतरें' : 'Deep dive into favorite subject'
+                }
+            ];
+        } else {
+            return [
+                {
+                    title: language === 'hi' ? 'सामाजिक कार्य और एनजीओ' : 'Social Work & NGO',
+                    what: language === 'hi' ? 'NGO कार्यकर्ता, सामुदायिक समन्वयक' : 'NGO Worker, Community Coordinator',
+                    where: language === 'hi' ? 'BSW/MSW कॉलेज' : 'BSW/MSW Colleges',
+                    next: language === 'hi' ? 'सामाजिक गतिविधियों में स्वयंसेवा करें' : 'Volunteer in social activities'
+                },
+                {
+                    title: language === 'hi' ? 'आतिथ्य और यात्रा' : 'Hospitality & Travel',
+                    what: language === 'hi' ? 'होटल प्रबंधन, टूर गाइड, इवेंट प्लानर' : 'Hotel Management, Tour Guide, Event Planner',
+                    where: language === 'hi' ? 'होटल प्रबंधन संस्थान' : 'Hotel Management Institutes',
+                    next: language === 'hi' ? 'संचार कौशल पर काम करें' : 'Work on communication skills'
+                },
+                {
+                    title: language === 'hi' ? 'अन्य विकल्पों का अन्वेषण करें' : 'Explore Other Options',
+                    what: language === 'hi' ? 'व्यावसायिक पाठ्यक्रम या करियर परामर्श' : 'Vocational courses or Career Counselling',
+                    where: language === 'hi' ? 'कौशल केंद्र' : 'Skill Centers',
+                    next: language === 'hi' ? 'परामर्श सत्र बुक करें' : 'Book counselling session'
+                }
+            ];
+        }
+    };

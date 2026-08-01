@@ -57,7 +57,7 @@ export function Methodology() {
                 </div>
 
                 <div className="mt-16 text-center">
-                    <Link to="/booking">
+                    <Link to="/booking" target="_blank" rel="noopener noreferrer">
                         <Button size="lg" className="rounded-full px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all">
                             {t("common.bookCall")}
                         </Button>

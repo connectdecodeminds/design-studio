@@ -41,8 +41,8 @@ export function Header() {
                 key={link.label}
                 to={link.href}
                 className={`text-sm font-medium transition-colors ${isActive(link.href)
-                    ? "text-primary"
-                    : "text-foreground hover:text-primary"
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
                   }`}
               >
                 {link.label}
@@ -77,8 +77,8 @@ export function Header() {
                   key={link.label}
                   to={link.href}
                   className={`text-base font-medium transition-colors ${isActive(link.href)
-                      ? "text-primary"
-                      : "text-foreground hover:text-primary"
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
                     }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >

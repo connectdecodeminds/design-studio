@@ -1,7 +1,8 @@
 
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Helmet } from "react-helmet-async";
 
 const NotFound = () => {
   const location = useLocation();
@@ -13,12 +14,16 @@ const NotFound = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted">
+      <Helmet>
+        <title>Page Not Found (404) | Decode Minds</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <div className="text-center">
-        <h1 className="mb-4 text-3xl font-bold">{t("notFound.title")}</h1>
+        <h1 className="mb-4 text-3xl font-bold">404 — Page Not Found</h1>
         <p className="mb-4 text-lg text-muted-foreground">{t("notFound.message")}</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
+        <Link to="/" className="text-primary underline hover:text-primary/90">
           {t("common.returnHome")}
-        </a>
+        </Link>
       </div>
     </div>
   );

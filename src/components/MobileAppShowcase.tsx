@@ -422,7 +422,7 @@ function PersonalScreen() {
           <h4 className="font-bold text-sm">Action Plan</h4>
           <span className="text-[10px] bg-green-100 text-green-700 font-bold px-2 py-0.5 rounded-full">Active</span>
         </div>
-        <p className="text-xs text-muted-foreground mb-4">Assigned by <span className="text-foreground font-semibold">Atul Agrawal</span></p>
+        <p className="text-xs text-muted-foreground mb-4">Assigned by <span className="text-foreground font-semibold">Decode Minds Expert</span></p>
         <div className="space-y-3">
           {[
             { label: "Research 3 Design Colleges", checked: true },

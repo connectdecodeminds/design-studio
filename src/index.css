@@ -48,10 +48,10 @@
     --gradient-teal: linear-gradient(135deg, hsl(174 65% 45%) 0%, hsl(270 45% 35%) 100%);
     --gradient-hero: linear-gradient(135deg, hsl(174 40% 95%) 0%, hsl(32 70% 95%) 100%);
 
-    /* Shadows */
-    --shadow-card: 0 2px 8px -2px hsl(200 20% 50% / 0.08);
+    /* Shadows - Made more subtle and diffuse */
+    --shadow-card: 0 10px 40px -10px hsl(200 20% 50% / 0.12);
     --shadow-button: 0 4px 14px -2px hsl(174 65% 45% / 0.35);
-    --shadow-elevated: 0 8px 24px -4px hsl(200 20% 50% / 0.12);
+    --shadow-elevated: 0 20px 50px -12px hsl(200 20% 50% / 0.18);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -110,6 +110,14 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    /* Space for the fixed header */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   * {
     @apply border-border;
   }
@@ -132,17 +140,17 @@
 
 @layer components {
 
-  /* Website buttons - solid, natural look */
+  /* Website buttons - solid, natural look with premium hover */
   .btn-primary {
-    @apply bg-primary text-primary-foreground font-semibold transition-all duration-200 hover:bg-primary/90 hover:shadow-md active:scale-[0.98];
+    @apply bg-primary text-primary-foreground font-semibold transition-all duration-300 hover:bg-primary/90 hover:shadow-button hover:-translate-y-0.5 active:scale-[0.98];
   }
 
   .btn-secondary {
-    @apply bg-secondary text-secondary-foreground font-semibold transition-all duration-200 hover:bg-secondary/90 hover:shadow-md active:scale-[0.98];
+    @apply bg-secondary text-secondary-foreground font-semibold transition-all duration-300 hover:bg-secondary/90 hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98];
   }
 
   .btn-accent {
-    @apply bg-accent text-accent-foreground font-semibold transition-all duration-200 hover:bg-accent/90 hover:shadow-md active:scale-[0.98];
+    @apply bg-accent text-accent-foreground font-semibold transition-all duration-300 hover:bg-accent/90 hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98];
   }
 
   /* Mobile app specific gradient buttons (kept separate) */
@@ -185,6 +193,24 @@
   .likert-disagree {
     @apply bg-secondary text-secondary-foreground;
   }
+
+  /* Glassmorphism */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-black/70 backdrop-blur-md border border-white/10;
+  }
+
+  /* Section Reveal */
+  .reveal {
+    @apply opacity-0 translate-y-8 transition-all duration-1000 ease-out;
+  }
+
+  .reveal.active {
+    @apply opacity-100 translate-y-0;
+  }
 }
 
 @layer utilities {
@@ -194,11 +220,21 @@
     @apply min-h-screen flex items-center py-12 md:py-16;
   }
 
-  /* Scroll Snapping */
   .snap-container {
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
     overflow-y: auto;
     height: 100vh;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Disable snap on mobile for better UX */
+  @media (max-width: 768px) {
+    .snap-container {
+      scroll-snap-type: none;
+      height: auto;
+      overflow-y: visible;
+    }
   }
 
   .snap-section {
@@ -208,5 +244,24 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Premium Scrollbar Customizer */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.6);
   }
 }

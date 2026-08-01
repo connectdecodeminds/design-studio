@@ -1,5 +1,4 @@
 import { Award, Brain, Heart, MapPin, Mail, Phone } from "lucide-react";
-import counselorImage from "@/assets/counselor-atul.png";
 import logo from "@/assets/decode-minds-logo.png";
 
 const credentials = [
@@ -51,7 +50,7 @@ export function About() {
                 </div>
                 <div className="flex items-center gap-3 justify-center">
                   <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
-                  <span>Nashik, Maharashtra, India</span>
+                  <span>M-15, Business Square, Canada Corner, Nashik</span>
                 </div>
               </div>
 

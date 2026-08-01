@@ -1,8 +1,65 @@
+# ============================================================
+# robots.txt — Decode Minds (decodeminds.in)
+# Last Updated: 2026-07-18
+# ============================================================
+
+# ── Standard Search Engines ──────────────────────────────
+
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# ── Google AI Overviews (SGE) ────────────────────────────
+
+User-agent: Google-Extended
+Allow: /
+
+# ── OpenAI / ChatGPT ─────────────────────────────────────
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# ── Perplexity AI ─────────────────────────────────────────
+
+User-agent: PerplexityBot
+Allow: /
+
+# ── Anthropic Claude ──────────────────────────────────────
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# ── Meta AI ───────────────────────────────────────────────
+
+User-agent: FacebookBot
+Allow: /
+
+# ── Apple Applebot ────────────────────────────────────────
+
+User-agent: Applebot
+Allow: /
+
+# ── Social Media Crawlers ─────────────────────────────────
 
 User-agent: Twitterbot
 Allow: /
@@ -10,5 +67,28 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: LinkedInBot
+Allow: /
+
+# ── Global Default ────────────────────────────────────────
+
 User-agent: *
 Allow: /
+
+# ── Disallow Private / Internal Paths ─────────────────────
+
+User-agent: *
+Disallow: /admin/
+Disallow: /admin/dashboard/
+Disallow: /admin/clients/
+Disallow: /admin/combined-reports/
+Disallow: /admin/counselor-panel/
+Disallow: /admin/predictive-engine/
+Disallow: /login/
+Disallow: /signup/
+Disallow: /personal-space/
+Disallow: /api/
+
+# ── Sitemap ───────────────────────────────────────────────
+
+Sitemap: https://decodeminds.in/sitemap.xml

@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileAppShowcase } from "@/components/MobileAppShowcase";
 import { Button } from "@/components/ui/button";
-import { Download, Smartphone, Star, CheckCircle2 } from "lucide-react";
+import { Download, Smartphone, Star, CheckCircle2, Gift } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const features = [
@@ -12,7 +12,7 @@ const features = [
     "Track your mood and habits daily",
     "View detailed reports with charts",
     "Get personalized action plans",
-    "Access counseling session notes",
+    "Access counselling session notes",
     "Receive push notifications for reminders",
     "Offline mode for assessments",
     "Secure data encryption",
@@ -125,7 +125,7 @@ export default function MobileApp() {
                         </h2>
 
                         <div className="grid md:grid-cols-3 gap-8">
-                            {testimonials.map((testimonial, index) => (
+                            {testimonials.map((testimonial) => (
                                 <div
                                     key={testimonial.name}
                                     className="bg-white p-8 rounded-3xl shadow-lg border border-border/50 hover:-translate-y-2 transition-transform duration-300"
@@ -152,27 +152,63 @@ export default function MobileApp() {
                 </div>
             </section>
 
+            {/* Feature Showcase: Your Voice Matters */}
+            <section className="py-16 bg-white border-y border-border/50">
+                <div className="container mx-auto px-4">
+                    <div className="max-w-4xl mx-auto text-center mb-12">
+                        <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6 text-accent">Your Voice Matters</h2>
+                        <p className="text-lg text-muted-foreground">
+                            We've built a dedicated space in the app for you to track your journey and share your story.
+                        </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                        <div className="text-center p-6 space-y-4">
+                            <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                                <CheckCircle2 className="w-8 h-8" />
+                            </div>
+                            <h3 className="font-bold text-lg">Track Progress</h3>
+                            <p className="text-sm text-muted-foreground">Log your milestones after every session.</p>
+                        </div>
+                        <div className="text-center p-6 space-y-4">
+                            <div className="w-16 h-16 bg-accent/10 text-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                                <Smartphone className="w-8 h-8" />
+                            </div>
+                            <h3 className="font-bold text-lg">Video Journals</h3>
+                            <p className="text-sm text-muted-foreground">Record 30s updates to see your own transformation.</p>
+                        </div>
+                        <div className="text-center p-6 space-y-4">
+                            <div className="w-16 h-16 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                                <Gift className="w-8 h-8" />
+                            </div>
+                            <h3 className="font-bold text-lg">Earn Rewards</h3>
+                            <p className="text-sm text-muted-foreground">Unlock exclusive content by sharing your story.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* CTA Section */}
-            <section className="py-20 bg-primary text-primary-foreground relative overflow-hidden">
+            <section className="py-20 bg-gradient-to-br from-soft-teal/20 via-white to-soft-orange/20 relative overflow-hidden">
                 {/* Decorative circles */}
-                <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-                <div className="absolute bottom-0 right-0 w-64 h-64 bg-black/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
+                <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+                <div className="absolute bottom-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
 
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="max-w-3xl mx-auto text-center">
-                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold mb-6">
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold mb-6 text-accent">
                             {t("mobileAppPage.beFirst")}
                         </h2>
-                        <p className="text-lg sm:text-xl text-primary-foreground/90 mb-10 max-w-xl mx-auto">
+                        <p className="text-lg sm:text-xl text-muted-foreground mb-10 max-w-xl mx-auto">
                             {t("mobileAppPage.joinWaitlist")}
                         </p>
-                        <form className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto bg-white/10 p-2 rounded-full sm:pl-6 backdrop-blur-sm border border-white/20" onSubmit={(e) => e.preventDefault()}>
+                        <form className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto bg-white p-2 rounded-full sm:pl-6 shadow-xl border border-border/50" onSubmit={(e) => e.preventDefault()}>
                             <input
                                 type="email"
                                 placeholder={t("mobileAppPage.emailPlaceholder")}
-                                className="flex-1 bg-transparent border-none text-white placeholder:text-white/60 focus:ring-0 px-4 py-3 text-lg outline-none"
+                                className="flex-1 bg-transparent border-none text-foreground placeholder:text-muted-foreground focus:ring-0 px-4 py-3 text-lg outline-none"
                             />
-                            <Button type="submit" className="bg-white text-primary hover:bg-white/90 rounded-full px-8 py-6 text-lg font-bold shadow-md transition-all hover:scale-105">
+                            <Button type="submit" className="btn-primary rounded-full px-8 py-6 text-lg font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105">
                                 {t("mobileAppPage.notifyMe")}
                             </Button>
                         </form>

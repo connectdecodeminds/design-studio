@@ -1,5 +1,6 @@
 import { Award, Brain, Heart, Users, Star, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 
 export function WhyChooseUs() {
     const { t } = useTranslation();
@@ -25,50 +26,52 @@ export function WhyChooseUs() {
         },
     ];
     return (
-        <section className="py-8 sm:py-12 md:py-16 bg-gradient-to-br from-soft-teal/30 via-white to-soft-orange/30 min-h-[60vh] flex items-center">
+        <section className="py-20 md:py-32 relative overflow-hidden bg-white">
+            {/* Background Decorative Elements */}
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 -z-10" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 -z-10" />
+
             <div className="container mx-auto px-4">
-                <div className="text-center mb-10 sm:mb-14">
-                    <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-4">
+                <div className="text-center mb-16 md:mb-24 animate-fade-in">
+                    <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-bold text-accent mb-6">
                         {t("whyChooseUs.title")}
                     </h2>
-                    <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+                    <div className="w-24 h-1.5 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-8" />
+                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                         {t("whyChooseUs.subtitle")}
                     </p>
                 </div>
 
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
                     {features.map((feature, index) => (
                         <div
                             key={feature.title}
-                            className="bg-white rounded-2xl p-6 sm:p-8 shadow-card hover:shadow-elevated transition-all duration-300 border border-border/50 hover:border-primary/30 group animate-fade-in"
-                            style={{ animationDelay: `${index * 0.1}s` }}
+                            className="group bg-white rounded-[2.5rem] p-10 shadow-card hover:shadow-elevated transition-all duration-500 border border-border/50 hover:border-primary/20 hover:-translate-y-3 relative overflow-hidden"
+                            style={{ animationDelay: `${index * 150}ms` }}
                         >
-                            <div className="flex items-start gap-4 sm:gap-5">
+                            {/* Decorative number or icon bg */}
+                            <div className="absolute top-6 right-6 text-6xl font-serif font-black text-muted/20 select-none group-hover:text-primary/10 transition-colors">
+                                0{index + 1}
+                            </div>
+
+                            <div className="relative z-10 text-center">
                                 <div
-                                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110 ${feature.color === "primary"
-                                        ? "bg-primary/10 border-2 border-primary"
-                                        : feature.color === "secondary"
-                                            ? "bg-secondary/10 border-2 border-secondary"
-                                            : "bg-accent/10 border-2 border-accent"
-                                        }`}
+                                    className={cn(
+                                        "w-20 h-20 rounded-2xl flex items-center justify-center mb-10 mx-auto transition-all duration-500 group-hover:rotate-6 shadow-sm",
+                                        feature.color === "primary" ? "bg-primary/10 text-primary" :
+                                            feature.color === "secondary" ? "bg-secondary/10 text-secondary" :
+                                                "bg-accent/10 text-accent"
+                                    )}
                                 >
-                                    <feature.icon
-                                        className={`w-7 h-7 sm:w-8 sm:h-8 ${feature.color === "primary"
-                                            ? "text-primary"
-                                            : feature.color === "secondary"
-                                                ? "text-secondary"
-                                                : "text-accent"
-                                            }`}
-                                    />
+                                    <feature.icon className="w-10 h-10" />
                                 </div>
-                                <div className="flex-1">
-                                    <h3 className="font-serif text-base sm:text-lg font-bold text-accent mb-1 group-hover:text-primary transition-colors">
-                                        {feature.title}
-                                    </h3>
-                                    <p className="text-sm sm:text-base text-muted-foreground">
-                                        {feature.description}
-                                    </p>
-                                </div>
+
+                                <h3 className="font-serif text-2xl font-bold text-accent mb-4 group-hover:text-primary transition-colors">
+                                    {feature.title}
+                                </h3>
+                                <p className="text-muted-foreground leading-relaxed text-lg">
+                                    {feature.description}
+                                </p>
                             </div>
                         </div>
                     ))}

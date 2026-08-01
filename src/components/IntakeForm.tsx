@@ -1,4 +1,4 @@
-
+﻿
 import React, { useState } from 'react';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,10 +21,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { CalendarCheck } from "lucide-react";
 
 const formSchema = z.object({
     fullName: z.string().min(2, { message: "Name must be at least 2 characters." }),
     age: z.string().min(1, { message: "Age is required." }),
+    phone: z.string().min(10, { message: "A valid phone number is required." }),
+    email: z.string().email({ message: "A valid email address is required." }),
     location: z.string().min(2, { message: "Location is required." }),
     occupation: z.string().min(2, { message: "Occupation is required." }),
     counselingFor: z.enum(["Myself", "My Child / Ward", "My Marriage / Relationship", "My Family"], {
@@ -32,10 +36,9 @@ const formSchema = z.object({
     }),
     serviceArea: z.enum([
         "Child Development & Parenting",
-        "Career & Academic Guidance",
+        "Academic & Career Guidance",
         "Mental Health & Wellness",
         "Relationship & Marital Counseling",
-        "Financial Psychology & Planning"
     ], {
         required_error: "Please select a service area.",
     }),
@@ -59,17 +62,55 @@ const formSchema = z.object({
     acceptTerms: z.boolean().refine(val => val === true, {
         message: "You must accept the terms and conditions.",
     }),
+}).superRefine((data, ctx) => {
+    // Make section 4 fields mandatory
+    if (!data.commitmentScale) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select your commitment level.", path: ["commitmentScale"] });
+    }
+    if (!data.specificQuestions || data.specificQuestions.trim() === "") {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please provide any specific questions or 'None'.", path: ["specificQuestions"] });
+    }
+
+    // Conditional mandatory fields based on service area
+    if (data.serviceArea === "Child Development & Parenting") {
+        if (!data.childAge) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Child age is required.", path: ["childAge"] });
+        if (!data.childConcern || data.childConcern.length === 0) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select at least one concern.", path: ["childConcern"] });
+        if (!data.childBehavior || data.childBehavior.trim() === "") ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please describe the behavior.", path: ["childBehavior"] });
+    }
+    if (data.serviceArea === "Academic & Career Guidance") {
+        if (!data.educationLevel) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Education level is required.", path: ["educationLevel"] });
+        if (!data.careerConfusion || data.careerConfusion.length === 0) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select your confusions.", path: ["careerConfusion"] });
+        if (!data.aptitudeTest) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select if you took a test previously.", path: ["aptitudeTest"] });
+    }
+    if (data.serviceArea === "Mental Health & Wellness") {
+        if (!data.mentalState || data.mentalState.length === 0) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select your current state.", path: ["mentalState"] });
+        if (!data.mentalStateDuration || data.mentalStateDuration.trim() === "") ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please specify duration.", path: ["mentalStateDuration"] });
+    }
+    if (data.serviceArea === "Relationship & Marital Counseling") {
+        if (!data.relationshipStatus) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Relationship status is required.", path: ["relationshipStatus"] });
+        if (!data.relationshipGoal || data.relationshipGoal.trim() === "") ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Goal is required.", path: ["relationshipGoal"] });
+    }
 });
 
 export function IntakeForm() {
     const { t } = useTranslation();
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
+            fullName: "",
+            age: "",
+            phone: "",
+            email: "",
+            location: "",
+            occupation: "",
             childConcern: [],
             careerConfusion: [],
             mentalState: [],
             financialGoal: [],
+            specificQuestions: "",
+            commitmentScale: "",
         },
     });
 
@@ -94,10 +135,50 @@ export function IntakeForm() {
                 throw new Error(errorData.message || 'Server error');
             }
 
-            toast.success(t("intakeForm.success"));
+            setIsSubmitted(true);
+            setTimeout(() => {
+                const el = document.getElementById('success-message');
+                if (el) {
+                    const y = el.getBoundingClientRect().top + window.scrollY - 100;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            }, 100);
         } catch (error: any) {
             toast.error(t("intakeForm.error"));
         }
+    }
+
+    if (isSubmitted) {
+        return (
+            <div id="success-message" className="w-full max-w-2xl mx-auto my-8">
+                <div className="text-center space-y-8 animate-fade-in">
+                    <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                        <CalendarCheck className="w-12 h-12 text-green-600 animate-bounce" />
+                    </div>
+                    <h1 className="font-serif text-4xl font-bold text-accent">Thank You!</h1>
+                    <p className="text-xl text-muted-foreground">
+                        Your discovery call request has been received.
+                    </p>
+
+                    <div className="bg-white p-8 rounded-[2rem] shadow-xl border border-border/50 mt-12 mx-4">
+                        <div className="space-y-6">
+                            <div className="p-6 bg-primary/5 rounded-xl border border-primary/10">
+                                <CalendarCheck className="w-10 h-10 text-primary mx-auto mb-4" />
+                                <h3 className="font-bold text-lg mb-2">We will connect with you soon!</h3>
+                                <p className="text-sm text-muted-foreground">
+                                    {t("intakeForm.success")} Keep an eye on your WhatsApp and Email for schedule confirmation.
+                                </p>
+                            </div>
+                            <Link to="/" className="w-full block">
+                                <Button className="btn-primary w-full rounded-full h-12 text-lg">
+                                    {t("common.returnHome", "Return to Home")}
+                                </Button>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
     }
 
     return (
@@ -119,7 +200,7 @@ export function IntakeForm() {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel>{t("intakeForm.fullName")}</FormLabel>
-                                            <FormControl><Input placeholder="John Doe" {...field} /></FormControl>
+                                            <FormControl><Input placeholder="Kiran Sharma" {...field} /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -131,6 +212,28 @@ export function IntakeForm() {
                                         <FormItem>
                                             <FormLabel>{t("intakeForm.age")}</FormLabel>
                                             <FormControl><Input placeholder="30" {...field} /></FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="phone"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>{t("intakeForm.phone")}</FormLabel>
+                                            <FormControl><Input type="tel" placeholder="+91 9876543210" {...field} /></FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="email"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>{t("intakeForm.email")}</FormLabel>
+                                            <FormControl><Input type="email" placeholder="kiran@example.com" {...field} /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -192,10 +295,9 @@ export function IntakeForm() {
                                             <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-col space-y-1">
                                                 {[
                                                     "Child Development & Parenting",
-                                                    "Career & Academic Guidance",
+                                                    "Academic & Career Guidance",
                                                     "Mental Health & Wellness",
                                                     "Relationship & Marital Counseling",
-                                                    "Financial Psychology & Planning"
                                                 ].map((item) => (
                                                     <FormItem key={item} className="flex items-center space-x-3 space-y-0">
                                                         <FormControl><RadioGroupItem value={item} /></FormControl>
@@ -268,7 +370,7 @@ export function IntakeForm() {
                                     </div>
                                 )}
 
-                                {serviceArea === "Career & Academic Guidance" && (
+                                {serviceArea === "Academic & Career Guidance" && (
                                     <div className="space-y-4">
                                         <FormField
                                             control={form.control}
@@ -378,54 +480,6 @@ export function IntakeForm() {
                                     </div>
                                 )}
 
-                                {serviceArea === "Financial Psychology & Planning" && (
-                                    <div className="space-y-4">
-                                        <FormField
-                                            control={form.control}
-                                            name="financialGoal"
-                                            render={() => (
-                                                <FormItem>
-                                                    <div className="mb-4"><FormLabel className="text-base">{t("intakeForm.goal")}</FormLabel></div>
-                                                    {["To invest my money better (Wealth Creation)", "To stop overspending / impulse buying (Psychology)", "To reduce anxiety about money (Financial Stress)", "To resolve conflicts with spouse regarding money"].map((item) => (
-                                                        <FormField
-                                                            key={item}
-                                                            control={form.control}
-                                                            name="financialGoal"
-                                                            render={({ field }) => (
-                                                                <FormItem key={item} className="flex flex-row items-start space-x-3 space-y-0">
-                                                                    <FormControl>
-                                                                        <Checkbox
-                                                                            checked={field.value?.includes(item)}
-                                                                            onCheckedChange={(checked) => checked ? field.onChange([...field.value || [], item]) : field.onChange(field.value?.filter((value) => value !== item))}
-                                                                        />
-                                                                    </FormControl>
-                                                                    <FormLabel className="font-normal">{item}</FormLabel>
-                                                                </FormItem>
-                                                            )}
-                                                        />
-                                                    ))}
-                                                </FormItem>
-                                            )}
-                                        />
-                                        <FormField
-                                            control={form.control}
-                                            name="investmentPortfolio"
-                                            render={({ field }) => (
-                                                <FormItem className="space-y-3">
-                                                    <FormLabel>{t("intakeForm.investmentPortfolio")}</FormLabel>
-                                                    <FormControl>
-                                                        <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-row space-x-4">
-                                                            <FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Yes" /></FormControl><FormLabel className="font-normal">Yes</FormLabel></FormItem>
-                                                            <FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="No" /></FormControl><FormLabel className="font-normal">No</FormLabel></FormItem>
-                                                        </RadioGroup>
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        />
-                                    </div>
-                                )}
-
                                 {serviceArea === "Relationship & Marital Counseling" && (
                                     <div className="space-y-4">
                                         <FormField
@@ -524,8 +578,15 @@ export function IntakeForm() {
                                 <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
                                     <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                                     <div className="space-y-1 leading-none">
-                                        <FormLabel>
-                                            {t("intakeForm.acceptTerms")} <a href="/terms" target="_blank" className="text-primary hover:underline">Terms & Conditions</a>
+                                        <FormLabel className="flex flex-wrap items-center gap-1 font-normal">
+                                            {t("intakeForm.acceptTerms")}
+                                            <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                                                {t("intakeForm.termsLink")}
+                                            </Link>
+                                            {t("intakeForm.acceptTermsAnd")}
+                                            <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
+                                                {t("intakeForm.privacyLink")}
+                                            </Link>
                                         </FormLabel>
                                         <FormDescription>{t("intakeForm.acceptTermsDesc")}</FormDescription>
                                     </div>

@@ -1,0 +1,115 @@
+﻿On branch f-v8
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   package-lock.json
+	modified:   package.json
+	modified:   public/robots.txt
+	modified:   src/App.tsx
+	modified:   src/components/About.tsx
+	modified:   src/components/BookingSection.tsx
+	modified:   src/components/Footer.tsx
+	modified:   src/components/Header.tsx
+	modified:   src/components/Hero.tsx
+	modified:   src/components/IntakeForm.tsx
+	modified:   src/components/Methodology.tsx
+	modified:   src/components/MobileAppShowcase.tsx
+	modified:   src/components/SEO.tsx
+	modified:   src/components/ScrollToTop.tsx
+	modified:   src/components/Services.tsx
+	deleted:    src/components/VideoTestimonials.tsx
+	modified:   src/components/WhyChooseUs.tsx
+	modified:   src/components/ui/button.tsx
+	modified:   src/components/v1/Services.v1.tsx
+	modified:   src/i18n/config.ts
+	modified:   src/i18n/locales/en.json
+	modified:   src/i18n/locales/hi.json
+	modified:   src/index.css
+	modified:   src/pages/AboutPage.tsx
+	modified:   src/pages/Booking.tsx
+	modified:   src/pages/Index.tsx
+	modified:   src/pages/MobileApp.tsx
+	modified:   src/pages/NotFound.tsx
+	modified:   src/pages/Services.tsx
+	modified:   src/pages/Terms.tsx
+	modified:   tailwind.config.ts
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	AUTHENTICATION_IMPLEMENTATION.md
+	COMMERCE_STREAM_ENABLED.md
+	GEO_ALIGNMENT_NOTE.md
+	PHASE1_SUMMARY.md
+	PersonalSpace_backup.tsx
+	QUICK_START_AUTH.md
+	SENIOR_CAREER_COUNSELLING_IMPLEMENTATION.md
+	SEO-GEO-DELIVERABLES.md
+	SPELLING_STANDARDIZATION.md
+	STREAM_SELECTION_BUG_FIXES.md
+	STREAM_SELECTION_COLOR_UPDATES.md
+	STREAM_SELECTION_IMPLEMENTATION_PLAN.md
+	STREAM_SELECTION_PHASE1_COMPLETE.md
+	STREAM_SELECTION_PURPLE_UPDATE.md
+	STREAM_SELECTION_QUICK_START.md
+	STREAM_SELECTION_SOLID_COLORS.md
+	STREAM_SELECTION_UI_COMPARISON.md
+	STREAM_SELECTION_UI_UPDATE.md
+	STREAM_SELECTION_VISUAL_FLOW.md
+	Untitled-1.md
+	V4_PRODUCT_ARCHITECTURE.md
+	add_targets.js
+	diff.txt
+	git_status.txt
+	missing_footer_en.json
+	missing_footer_hi.json
+	missing_hindi_1.json
+	missing_hindi_2.json
+	missing_hindi_3.json
+	missing_hindi_4.json
+	missing_keys.json
+	out.txt
+	out2.txt
+	public/og-image.png
+	public/sitemap.xml
+	run_admin_frontend.bat
+	scripts/
+	src/assets/slide-4.png
+	src/assets/slide-5.png
+	src/components/AcademicStressAssessment.tsx
+	src/components/Breadcrumb.tsx
+	src/components/CareerCounsellingAssessment.tsx
+	src/components/EarlyChildhoodAssessment.tsx
+	src/components/EmotionalBehavioralAssessment.tsx
+	src/components/FamilyDigitalAssessment.tsx
+	src/components/HCAF2030Assessment.tsx
+	src/components/SeniorCareerCounsellingAssessment.tsx
+	src/components/StreamSelectionAssessment.tsx
+	src/components/Testimonials.tsx
+	src/data/
+	src/layouts/
+	src/lib/generateAssessmentPDF.ts
+	src/lib/generateCareerPDF.ts
+	src/lib/generateHCAFReport.ts
+	src/lib/generateSeniorCareerPDF.ts
+	src/pages/CareerCounselling.tsx
+	src/pages/FAQ.tsx
+	src/pages/Feedback.tsx
+	src/pages/Login.tsx
+	src/pages/MentalWellness.tsx
+	src/pages/NashikPage.tsx
+	src/pages/OnlineCounsellingPage.tsx
+	src/pages/ParentingGuidance.tsx
+	src/pages/PersonalSpace.tsx
+	src/pages/PersonalSpace.tsx.broken
+	src/pages/Privacy.tsx
+	src/pages/Signup.tsx
+	src/pages/admin/
+	src/services/
+	src/types/
+	tasks.md
+	temp_arts_logic.txt
+	vite.config.ts.timestamp-1784717013223-834e8a622fe57.mjs
+	vite.config.ts.timestamp-1784814010684-8e56b404773fa8.mjs
+	vite.config.ts.timestamp-1784828509285-5e47555348bd4.mjs
+
+no changes added to commit (use "git add" and/or "git commit -a")

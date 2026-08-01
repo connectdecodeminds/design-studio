@@ -1,5 +1,6 @@
 
-import { ArrowRight, Brain, GraduationCap, Heart, Coins, Baby, Users, Activity } from "lucide-react";
+import { Helmet } from "react-helmet-async";
+import { ArrowRight, Brain, GraduationCap, Heart, Baby } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -7,7 +8,7 @@ import { Link } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-export default function Services() {
+const useServicesData = () => {
   const { t } = useTranslation();
 
   const serviceCategories = [
@@ -18,24 +19,37 @@ export default function Services() {
       icon: GraduationCap,
       subcategories: [
         {
-          title: "Early Childhood Development (Ages 1-5)",
-          items: ["Developmental Milestone Assessment", "Play Therapy & Behavioral Foundation", "Positive Parenting Coaching"],
+          title: t("servicesPage.career.3.title", "Secondary School Guidance (Ages 13-15)"),
+          items: [
+            t("servicesPage.career.3.item1", "Stream Selection & Subject Choice"),
+            t("servicesPage.career.3.item2", "Psychometric Profiling (Aptitude & Interest)"),
+            t("servicesPage.career.3.item3", "Study Habits & Exam Anxiety Management")
+          ],
         },
         {
-          title: "Primary School Support (Ages 6-12)",
-          items: ["Emotional Intelligence (EQ) for Kids", "Academic Interest Discovery", "Social Skills Building"],
+          title: t("servicesPage.career.4.title", "Senior Career Counselling (Ages 16-18)"),
+          items: [
+            t("servicesPage.career.4.item1", "Career Path Mapping & Entrance Exam Strategy"),
+            t("servicesPage.career.4.item2", "Adolescent Counselling (Identity & Focus)"),
+            t("servicesPage.career.4.item3", "College Application Guidance")
+          ],
         },
         {
-          title: "Secondary School Guidance (Ages 13-15)",
-          items: ["Stream Selection & Subject Choice", "Psychometric Profiling (Aptitude & Interest)", "Study Habits & Exam Anxiety Management"],
+          title: t("servicesPage.career.5.title", "Higher Education & Early Career"),
+          items: [
+            t("servicesPage.career.5.item1", "Graduation & Post-Graduation"),
+            t("servicesPage.career.5.item2", "Specialization Checks"),
+            t("servicesPage.career.5.item3", "Campus to Corporate Transition"),
+            t("servicesPage.career.5.item4", "Profile Building for Study Abroad")
+          ],
         },
         {
-          title: "Higher Secondary Planning (Ages 16-18)",
-          items: ["Career Path Mapping & Entrance Exam Strategy", "Adolescent Counseling (Identity & Focus)", "College Application Guidance"],
-        },
-        {
-          title: "Higher Education & Early Career",
-          items: ["Graduation & Post-Graduation", "Specialization Checks", "Campus to Corporate Transition", "Profile Building for Study Abroad"],
+          title: t("servicesPage.career.6.title", "Professional Pivot & Career Transition"),
+          items: [
+            t("servicesPage.career.6.item1", "Career Transition Mapping"),
+            t("servicesPage.career.6.item2", "Higher Education Guidance"),
+            t("servicesPage.career.6.item3", "Professional Personality Deep-Dive")
+          ],
         },
       ],
     },
@@ -46,32 +60,36 @@ export default function Services() {
       icon: Heart,
       subcategories: [
         {
-          title: "Clinical & Mental Wellness",
-          items: ["Stress & Anxiety Management", "Depression Counseling", "Cognitive Behavioral Techniques"],
+          title: t("servicesPage.wellness.1.title", "Expert Mental Wellness"),
+          items: [
+            t("servicesPage.wellness.1.item1", "Stress & Anxiety Management"),
+            t("servicesPage.wellness.1.item2", "Depression Counselling"),
+            t("servicesPage.wellness.1.item3", "Cognitive Behavioral Techniques")
+          ],
         },
         {
-          title: "Emotional & Social Wellness",
-          items: ["Anger Management", "Overcoming Social Phobia/Shyness", "Building Resilience & Self-Esteem"],
+          title: t("servicesPage.wellness.2.title", "Emotional & Social Wellness"),
+          items: [
+            t("servicesPage.wellness.2.item1", "Anger Management"),
+            t("servicesPage.wellness.2.item2", "Overcoming Social Phobia/Shyness"),
+            t("servicesPage.wellness.2.item3", "Building Resilience & Self-Esteem")
+          ],
         },
         {
-          title: "Relationship & Family Harmony",
-          items: ["Pre-Marital Compatibility", "Marital Counseling", "Family Conflict Resolution"],
-        },
-      ],
-    },
-    {
-      title: t("servicesPage.cat3"),
-      description: t("servicesPage.cat3Desc"),
-      color: "secondary",
-      icon: Coins,
-      subcategories: [
-        {
-          title: "Financial Psychology",
-          items: ["Money Mindset Coaching", "Financial Stress Counseling", "Overcoming Scarcity Mindsets"],
+          title: t("servicesPage.wellness.3.title", "Relationship & Family Harmony"),
+          items: [
+            t("servicesPage.wellness.3.item1", "Pre-Marital Compatibility"),
+            t("servicesPage.wellness.3.item2", "Marital Counselling"),
+            t("servicesPage.wellness.3.item3", "Family Conflict Resolution")
+          ],
         },
         {
-          title: "Wealth Planning",
-          items: ["Investment Planning", "Retirement Strategy", "Financial Goal Alignment"],
+          title: t("servicesPage.wellness.4.title", "Pre & Post Maternity Wellness"),
+          items: [
+            t("servicesPage.wellness.4.item1", "Postpartum Depression Support"),
+            t("servicesPage.wellness.4.item2", "Pregnancy Anxiety Management"),
+            t("servicesPage.wellness.4.item3", "Transitioning to Motherhood")
+          ],
         },
       ],
     },
@@ -82,19 +100,54 @@ export default function Services() {
       icon: Baby,
       subcategories: [
         {
-          title: "Parenting & Developmental Coaching",
-          items: ["Guidance on positive reinforcement", "Handling tantrums", "Ensuring key emotional milestones"],
+          title: t("servicesPage.parenting.1.title", "Parenting & Developmental Coaching"),
+          items: [
+            t("servicesPage.parenting.1.item1", "Guidance on positive reinforcement"),
+            t("servicesPage.parenting.1.item2", "Handling tantrums"),
+            t("servicesPage.parenting.1.item3", "Ensuring key emotional milestones")
+          ],
         },
         {
-          title: "Child Guidance & Behavior",
-          items: ["Focusing on focus and discipline", "Social confidence", "Nurturing Emotional Intelligence"],
+          title: t("servicesPage.parenting.2.title", "Child Guidance & Behavior"),
+          items: [
+            t("servicesPage.parenting.2.item1", "Focusing on focus and discipline"),
+            t("servicesPage.parenting.2.item2", "Social confidence"),
+            t("servicesPage.parenting.2.item3", "Nurturing Emotional Intelligence")
+          ],
+        },
+        {
+          title: t("servicesPage.career.1.title", "Early Childhood Development (Ages 1-5)"),
+          items: [
+            t("servicesPage.career.1.item1", "Developmental Milestone Assessment"),
+            t("servicesPage.career.1.item2", "Play Therapy & Behavioral Foundation"),
+            t("servicesPage.career.1.item3", "Positive Parenting Coaching")
+          ],
+        },
+        {
+          title: t("servicesPage.career.2.title", "Primary School Support (Ages 6-12)"),
+          items: [
+            t("servicesPage.career.2.item1", "Emotional Intelligence (EQ) for Kids"),
+            t("servicesPage.career.2.item2", "Academic Interest Discovery"),
+            t("servicesPage.career.2.item3", "Social Skills Building")
+          ],
         }
       ]
     }
   ];
 
+  return { serviceCategories };
+};
+
+export default function Services() {
+  const { t } = useTranslation();
+  const { serviceCategories } = useServicesData();
+
   return (
     <div className="min-h-screen bg-gray-50">
+      <Helmet>
+        <title>Our Services | Career Guidance, Mental Wellness &amp; Parenting — Decode Minds</title>
+        <meta name="description" content="Explore Decode Minds’ full range of services: psychometric career counselling for students, mental wellness therapy for adults, and child development &amp; parenting guidance across India." />
+      </Helmet>
       <Header />
 
       {/* Hero Section */}
