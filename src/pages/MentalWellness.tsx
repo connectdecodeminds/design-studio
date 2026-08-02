@@ -263,8 +263,8 @@ export default function MentalWellness() {
     return (
         <div className="min-h-screen bg-background flex flex-col font-sans selection:bg-primary/20">
             <Helmet>
-                <title>Mental Wellness Counselling — CBT, Stress &amp; Anxiety Therapy | Decode Minds</title>
-                <meta name="description" content="Expert clinical mental wellness counselling at Decode Minds. We use Cognitive Behavioral Therapy (CBT) and holistic psychological support to help you manage anxiety, depression, anger, and relationship challenges across India." />
+                <title>{t("wellness.metaTitle", "Mental Wellness Counselling — CBT, Stress & Anxiety Therapy | Decode Minds")}</title>
+                <meta name="description" content={t("wellness.metaDescription", "Expert clinical mental wellness counselling at Decode Minds. We use Cognitive Behavioral Therapy (CBT) and holistic psychological support to help you manage anxiety, depression, anger, and relationship challenges across India.")} />
                 <script type="application/ld+json">{JSON.stringify(wellnessBreadcrumb)}</script>
                 <script type="application/ld+json">{JSON.stringify(wellnessFaqSchema)}</script>
             </Helmet>
@@ -288,9 +288,9 @@ export default function MentalWellness() {
                         <Breadcrumb
                             className="mb-8 justify-center"
                             items={[
-                                { label: "Home", to: "/" },
-                                { label: "Services", to: "/services" },
-                                { label: "Mental Wellness" }
+                                { label: t("nav.home", "Home"), to: "/" },
+                                { label: t("nav.services", "Services"), to: "/services" },
+                                { label: t("nav.mentalWellness", "Mental Wellness") }
                             ]}
                         />
                         <motion.div
@@ -354,7 +354,7 @@ export default function MentalWellness() {
                                         className="group relative bg-white rounded-[2rem] p-8 border border-border/60 shadow-card hover:shadow-elevated hover:-translate-y-2 transition-all duration-500 flex flex-col"
                                     >
                                         <div className="absolute -top-4 left-8 px-3 py-1 bg-accent text-white text-xs font-bold rounded-full tracking-widest">
-                                            Phase {phase.number}
+                                            {t("wellness.phaseLabel", "Phase")} {phase.number}
                                         </div>
 
                                         <div className={`w-14 h-14 rounded-2xl ${phase.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform mt-2`}>
@@ -434,10 +434,10 @@ export default function MentalWellness() {
                     <div className="container mx-auto px-4 relative z-10">
                         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20 space-y-4">
                             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary/10 rounded-full text-secondary text-xs font-bold uppercase tracking-widest">
-                                Core Pillars
+                                {t("wellness.corePillarsTag", "Core Pillars")}
                             </div>
                             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-accent leading-tight">
-                                Comprehensive Wellness Support
+                                {t("wellness.corePillarsTitle", "Comprehensive Wellness Support")}
                             </h2>
                             <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
                         </div>
@@ -477,7 +477,7 @@ export default function MentalWellness() {
                                                     variant="ghost"
                                                     className={`w-full rounded-xl border-2 ${mod.iconColor} border-current ${mod.hoverBg} hover:text-white group/btn transition-all font-semibold`}
                                                 >
-                                                    Get Started
+                                                    {t("wellness.getStarted", "Get Started")}
                                                     <ChevronRight className="ml-1 w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                                                 </Button>
                                             </Link>
@@ -498,17 +498,17 @@ export default function MentalWellness() {
                         <div className="max-w-5xl mx-auto text-center space-y-8">
                             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-white/80 text-sm font-semibold border border-white/10">
                                 <Shield className="w-4 h-4" />
-                                Our Clinical Philosophy
+                                {t("wellness.clinicalPhilosophyTag", "Our Clinical Philosophy")}
                             </div>
                             <h2 className="font-serif text-3xl md:text-4xl font-bold text-white leading-tight">
-                                Integrated Cognitive Behavioral Therapy
+                                {t("wellness.clinicalPhilosophyTitle", "Integrated Cognitive Behavioral Therapy")}
                             </h2>
                             <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
-                                We utilize scientifically matched strategies customized for your unique mental landscape. Rather than just offering a listening ear, we map out <strong className="text-primary">sustainable coping mechanisms</strong> and long-term emotional intelligence skills.
+                                {t("wellness.clinicalPhilosophyDesc", "We utilize scientifically matched strategies customized for your unique mental landscape. Rather than just offering a listening ear, we map out ")} <strong className="text-primary">{t("wellness.clinicalPhilosophyDescHighlight", "sustainable coping mechanisms")}</strong> {t("wellness.clinicalPhilosophyDescTail", "and long-term emotional intelligence skills.")}
                             </p>
 
                             <div className="flex flex-wrap justify-center gap-3 pt-2">
-                                {["Stress Management", "Anger Control", "Anxiety Reduction", "Behavioral Adjustment", "Emotional Agility"].map((apt, i) => (
+                                {[t("wellness.aptitudeChips.1", "Stress Management"), t("wellness.aptitudeChips.2", "Anger Control"), t("wellness.aptitudeChips.3", "Anxiety Reduction"), t("wellness.aptitudeChips.4", "Behavioral Adjustment"), t("wellness.aptitudeChips.5", "Emotional Agility")].map((apt, i) => (
                                     <span
                                         key={i}
                                         className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-full text-white text-sm font-semibold hover:bg-primary/30 hover:border-primary/50 transition-all cursor-default"
@@ -526,7 +526,7 @@ export default function MentalWellness() {
                     <div className="container mx-auto px-4">
                         <div className="max-w-3xl mx-auto">
                             <h2 className="font-serif text-3xl font-bold text-accent mb-10 text-center">
-                                Mental Wellness FAQs
+                                {t("wellness.faqTitle", "Mental Wellness FAQs")}
                             </h2>
                             <div className="space-y-6">
                                 {wellnessFaqData.map(qa => (
@@ -574,12 +574,12 @@ export default function MentalWellness() {
                                     rel="noopener noreferrer"
                                     className="px-8 py-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold rounded-full transition-all hover:scale-105 active:scale-95 w-full sm:w-auto h-14 flex items-center justify-center shadow-md hover:shadow-lg border-none"
                                 >
-                                    Chat on WhatsApp
+                                    {t("wellness.chatWhatsApp", "Chat on WhatsApp")}
                                 </a>
                             </div>
 
                             <p className="text-sm text-muted-foreground">
-                                ✓ No obligation &nbsp;·&nbsp; ✓ 100% Confidential &nbsp;·&nbsp; ✓ Available Pan-India
+                                ✓ {t("wellness.noObligation", "No obligation")} &nbsp;·&nbsp; ✓ {t("wellness.confidential", "100% Confidential")} &nbsp;·&nbsp; ✓ {t("wellness.panIndia", "Available Pan-India")}
                             </p>
                         </div>
                     </div>

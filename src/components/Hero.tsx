@@ -13,7 +13,7 @@ import slide5Image from "@/assets/slide-5.png";
 import { useTranslation } from "react-i18next";
 
 export function Hero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -141,7 +141,10 @@ export function Hero() {
                 )}
               >
                 <div className="space-y-4 sm:space-y-6 md:space-y-8 animate-fade-in">
-                  <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.2] tracking-tight text-accent">
+                  <h1 className={cn(
+                    "font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-accent",
+                    i18n.language === "hi" ? "leading-[1.3] md:leading-[1.2]" : "leading-[1.2]"
+                  )}>
                     {slide.title}{" "}
                     <span className="block mt-2 sm:mt-3 text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary pb-2">
                       {slide.highlight}
