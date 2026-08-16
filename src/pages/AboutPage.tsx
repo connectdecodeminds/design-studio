@@ -129,8 +129,8 @@ export default function AboutPage() {
                                 <div className="bg-gradient-to-br from-secondary/10 to-secondary/5 p-8 rounded-3xl border border-secondary/20 shadow-sm hover:shadow-md transition-all group relative overflow-hidden h-full">
                                     <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform" />
                                     <Compass className="w-10 h-10 text-secondary mb-6" />
-                                    <h4 className="font-serif text-xl font-bold text-accent mb-3">Our Method</h4>
-                                    <p className="text-sm text-muted-foreground italic leading-relaxed">We pair scientifically validated psychometric assessments with deeply empathetic human counselling to unlock clarity and drive actionable transformation.</p>
+                                    <h4 className="font-serif text-xl font-bold text-accent mb-3">{t("aboutPage.methodTitle")}</h4>
+                                    <p className="text-sm text-muted-foreground italic leading-relaxed">{t("aboutPage.methodDesc")}</p>
                                 </div>
                             </div>
                         </div>
@@ -256,10 +256,10 @@ export default function AboutPage() {
                     <div className="max-w-4xl mx-auto space-y-8">
                         <div className="space-y-4">
                             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-accent leading-tight">
-                                Ready to Reveal Your Potential?
+                                {t("aboutPage.readyTitle")}
                             </h2>
                             <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                                Embark on a transformative journey toward expert psychological clarity and data-driven career empowerment today.
+                                {t("aboutPage.readyDesc")}
                             </p>
                         </div>
 
@@ -272,9 +272,9 @@ export default function AboutPage() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section >
 
             <Footer />
-        </div>
+        </div >
     );
 }

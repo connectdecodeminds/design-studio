@@ -43,7 +43,7 @@ export function Header() {
     { label: t("nav.careerCounselling", "Career Counselling"), href: "/career-counselling" },
     { label: t("nav.mentalWellness", "Mental Wellness"), href: "/mental-wellness" },
     { label: t("nav.parentingGuidance", "Parenting Guidance"), href: "/parenting-guidance" },
-    // { label: t("nav.personalSpace", "Personal Space"), href: "/personal-space" },
+    { label: t("nav.personalSpace", "Personal Space"), href: "/personal-space" },
   ];
 
   const isActive = (href: string) => {

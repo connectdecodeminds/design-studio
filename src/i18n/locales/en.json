@@ -11,7 +11,8 @@
         "mobileApp": "Mobile App",
         "careerCounselling": "Career Counselling",
         "mentalWellness": "Mental Wellness",
-        "parentingGuidance": "Parenting Guidance"
+        "parentingGuidance": "Parenting Guidance",
+        "personalSpace": "Personal Space"
     },
     "hero": {
         "title1": "Expert Mental Wellness &",
@@ -142,14 +143,18 @@
         "cred3Desc": "Integrated support for mind, career, and wellness.",
         "visionTitle": "Our Vision",
         "visionDesc": "To pioneer a new standard in human potential—creating a world where every individual has access to expert psychological insights and data-driven career mapping, empowering them to transcend limitations and lead deeply fulfilling, purpose-driven lives.",
-        "founderTitle": "Decode Minds Team",
-        "founderName": "Licensed Psychologists & Certified Advisors",
-        "founderRole": "Lead Expert",
+        "methodTitle": "Our Method",
+        "methodDesc": "We pair scientifically validated psychometric assessments with deeply empathetic human counselling to unlock clarity and drive actionable transformation.",
+        "founderTitle": "The Decode Minds Expertise",
+        "founderName": "Team Decode Minds",
+        "founderRole": "Psychologists & Certified Advisors",
         "founderBio": "With years of profound expertise in human psychology and advanced academic guidance, the Decode Minds team has empowered hundreds of individuals to decode their true potential. Our transformative methodology seamlessly integrates scientifically validated assessments with deeply empathetic, actionable life strategies—architecting a clear pathway from confusion to profound clarity and success.",
         "founderPhilosophy": "We believe that every human mind is an intricate, unique code waiting to be deciphered. Our mission is to provide the precise key to unlocking that vast potential through a powerful fusion of cognitive science, strategy, and deep empathy.",
         "badge1": "Certified Expert",
         "badge2": "Academic Guide",
-        "badge3": "Clinical Expert"
+        "badge3": "Clinical Expert",
+        "readyTitle": "Ready to Reveal Your Potential?",
+        "readyDesc": "Embark on a transformative journey toward expert psychological clarity and data-driven career empowerment today."
     },
     "mobileAppPage": {
         "comingSoon": "Coming Soon to iOS & Android",
@@ -177,6 +182,8 @@
         "s1Title": "Section 1: The Basics",
         "fullName": "Full Name",
         "age": "Age",
+        "phone": "Phone Number",
+        "email": "Email Address",
         "location": "Location (City/State)",
         "occupation": "Occupation / Student Class",
         "whoFor": "Who is this counseling for?",
@@ -199,7 +206,11 @@
         "commitmentScale": "On a scale of 1–10, how committed are you to taking action on your situation right now?",
         "openToAssessments": "Are you open to taking scientific psychometric assessments to understand the root cause?",
         "specificQuestions": "Any specific questions you want to ask the Counselor during the call?",
-        "acceptTerms": "I accept the Terms & Conditions and Privacy Policy",
+        "acceptTerms": "I accept the ",
+        "termsLink": "Terms & Conditions",
+        "acceptTermsAnd": " and ",
+        "privacyLink": "Privacy Policy",
+        "acceptTermsSuffix": "",
         "acceptTermsDesc": "By checking this box, you agree to our Terms of Service and Privacy Policy.",
         "submit": "Submit Intake Form",
         "success": "Booking request sent successfully! We will contact you shortly.",
@@ -536,11 +547,28 @@
         "ctaDesc": "Join hundreds of individuals finding peace and clarity through our clinical methodology."
     },
     "parenting": {
+        "faqTitle": "Parenting & Child Guidance FAQs",
+        "metaTitle": "Parenting & Child Guidance | Decode Minds",
+        "metaDescription": "Guiding the guardians to help the child. Expert parenting coaching and child behavioral guidance.",
         "heroTag": "Child & Family Guidance",
         "heroTitle": "Nurturing Growth, Building Resilience",
         "heroDesc": "Expert guidance for parents to foster emotional intelligence, positive behavior, and a secure environment for adolescents and young adults.",
         "modulesTag": "Development Stages",
         "modulesTitle": "Tailored Support for Every Stage",
+        "processTag": "The Process",
+        "processTitle": "Healing Step-by-Step",
+        "clinicalPhilosophyTag": "Our Clinical Philosophy",
+        "clinicalPhilosophyTitle": "Integrated Family Intelligence",
+        "clinicalPhilosophyDescMain": "A child's emotional landscape is directly influenced by their environment. We don't isolate the child; we connect their behaviors to familial dynamics, providing ",
+        "clinicalPhilosophyDescHighlight": "unified, systemic solutions",
+        "clinicalPhilosophyDescSuffix": ".",
+        "aptitudeChips": {
+            "1": "Positive Reinforcement",
+            "2": "Active Listening",
+            "3": "Behavioral Boundaries",
+            "4": "Emotional Validation",
+            "5": "Collaborative Problem Solving"
+        },
         "phases": {
             "1": {
                 "title": "Parent Consultation",
@@ -697,5 +725,9 @@
         "ogDescription": "Expert mental wellness, career guidance and parenting support for students, families and professionals across India.",
         "twitterTitle": "Best Psychology & Career Guidance Services in India",
         "twitterDescription": "Student counseling, mental wellness, parenting support & financial psychology services from Nashik & Pune serving clients across India."
+    },
+    "testimonials": {
+        "title": "Stories of Change",
+        "subtitle": "Hear from students and families who found their path with Decode Minds."
     }
 }

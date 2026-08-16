@@ -140,22 +140,22 @@ export function Hero() {
                       : "opacity-0 translate-x-full"
                 )}
               >
-                <div className="space-y-4 sm:space-y-6 md:space-y-8 animate-fade-in">
+                <div className="space-y-4 sm:space-y-6 md:space-y-8 animate-fade-in w-full text-left">
                   <h1 className={cn(
                     "font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-accent",
                     i18n.language === "hi" ? "leading-[1.3] md:leading-[1.2]" : "leading-[1.2]"
                   )}>
-                    {slide.title}{" "}
+                    {slide.title}
                     <span className="block mt-2 sm:mt-3 text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary pb-2">
                       {slide.highlight}
                     </span>
                   </h1>
-                  <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-lg leading-relaxed opacity-90">
+                  <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-lg leading-relaxed opacity-90 text-left">
                     {slide.description}
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 pt-2">
+                <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 pt-2 w-full justify-start text-left">
                   <Link to={slide.secondaryLink} className="w-full sm:w-auto">
                     <Button
                       variant="outline"

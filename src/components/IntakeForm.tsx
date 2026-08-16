@@ -587,6 +587,7 @@ export function IntakeForm() {
                                             <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
                                                 {t("intakeForm.privacyLink")}
                                             </Link>
+                                            {t("intakeForm.acceptTermsSuffix", "")}
                                         </FormLabel>
                                         <FormDescription>{t("intakeForm.acceptTermsDesc")}</FormDescription>
                                     </div>

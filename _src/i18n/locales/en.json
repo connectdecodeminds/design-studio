@@ -1,0 +1,701 @@
+{
+    "common": {
+        "bookCall": "Book Your Free Discovery Call",
+        "revealingPotential": "Revealing your true potential",
+        "returnHome": "Return to Home"
+    },
+    "nav": {
+        "home": "Home",
+        "services": "Services",
+        "about": "About",
+        "mobileApp": "Mobile App",
+        "careerCounselling": "Career Counselling",
+        "mentalWellness": "Mental Wellness",
+        "parentingGuidance": "Parenting Guidance"
+    },
+    "hero": {
+        "title1": "Expert Mental Wellness &",
+        "highlight1": "Career Guidance",
+        "description1": "Building the Right Foundation for Students, Parents, and Professionals.",
+        "title2": "Scientific Stream &",
+        "highlight2": "Career Selection",
+        "description2": "Using advanced psychometric assessments to identify the career paths that align with your natural aptitude.",
+        "title3": "Psychology + Strategy",
+        "highlight3": "Financial Wellness",
+        "description3": "Heal your relationship with money and secure your future with Investment Planning.",
+        "exploreServices": "Explore Services",
+        "takeAssessment": "Take Assessment",
+        "learnMore": "Learn More",
+        "startPlanning": "Start Planning",
+        "readMore": "Read More",
+        "title4": "Nurture Their Future",
+        "highlight4": "Child Guidance",
+        "description4": "Scientific parenting strategies to build emotional intelligence and stronger family bonds.",
+        "title5": "Restore Harmony",
+        "highlight5": "Relationship Counselling",
+        "description5": "Navigate conflict and rediscover connection with compassionate, evidence-based support."
+    },
+    "services": {
+        "title": "Our Key Services",
+        "subtitle": "We offer a holistic approach to growth, covering mind, career, and overall well-being.",
+        "careerTitle": "Academic & Career Guidance",
+        "careerDesc": "Scientific stream selection & career mapping from 9th std to professionals.",
+        "mentalTitle": "Expert Mental Wellness",
+        "mentalDesc": "Support for anxiety, depression, and relationship harmony.",
+        "financialTitle": "Financial Wellness",
+        "financialDesc": "Psychology of money combined with concrete investment planning.",
+        "parentingTitle": "Parenting & Child Guidance",
+        "parentingDesc": "Building the right foundation and nurturing emotional intelligence.",
+        "findPath": "Find Your Path",
+        "healGrow": "Heal & Grow",
+        "secureFuture": "Secure Future",
+        "nurtureGrowth": "Nurture Growth"
+    },
+    "whyChooseUs": {
+        "title": "Why Choose Decode Minds?",
+        "subtitle": "We don’t just offer therapy; we offer a transformation strategy.",
+        "expertTitle": "Expert Guidance",
+        "expertDesc": "Clinical psychology expertise combined with practical life strategy.",
+        "holisticTitle": "Holistic Approach",
+        "holisticDesc": "Addressing mind, career, and financial well-being in one ecosystem.",
+        "scientificTitle": "Scientific Tools",
+        "scientificDesc": "Certified psychometric tests for accurate mapping and discovery."
+    },
+    "methodology": {
+        "title": "The Decode Minds Methodology",
+        "subtitle": "Why you can't just book a session immediately. We follow a scientific process.",
+        "step": "Step",
+        "step1": "The Discovery Call",
+        "step1Desc": "We understand your needs. A 15-minute free consultation to identify the core challenge.",
+        "step2": "The Assessment",
+        "step2Desc": "We use specialized psychometric tools to analyze the root cause accurately.",
+        "step3": "The Roadmap",
+        "step3Desc": "We begin the counseling process and give a concrete roadmap for growth."
+    },
+    "bookingSection": {
+        "title": "Ready to clear the confusion?",
+        "subtitle": "Don't guess with your future. Book a free 15-minute discovery call.",
+        "nextAvailable": "Next Available",
+        "slotsFast": "Slots filling up fast for this week.",
+        "slotsLeft": "3 Slots Left Today"
+    },
+    "videoTestimonials": {
+        "title": "Success Stories",
+        "subtitle": "Discover how students and families found their path with Decode Minds."
+    },
+    "footer": {
+        "whoWeAre": "Who We Are",
+        "support": "Support",
+        "aboutSupport": "About & Support",
+        "servicesOverview": "Services Overview",
+        "shareStory": "Share Your Story",
+        "whatsappChat": "WhatsApp Chat",
+        "description": "Comprehensive expert counselling, student career guidance, parenting support, and wellness services.",
+        "logistics": "Terms & Consent",
+        "location": "Location",
+        "aboutTherapist": "About Us",
+        "therapyServices": "Our Services",
+        "blog": "Blog & Resources",
+        "faq": "FAQ",
+        "newsletter": "Newsletter Signup",
+        "patientPortal": "Patient Portal",
+        "onlineBooking": "Online Booking",
+        "privacy": "Privacy Policy",
+        "terms": "Terms & Consent",
+        "disclaimerTitle": "Financial Guidance & Psychology Disclaimer",
+        "disclaimer1": "The financial guidance provided by Decode Minds is designed to address the psychological and behavioral aspects of money management and to assist in general financial planning. While we provide investment roadmaps and planning strategies, the client retains full responsibility for their financial decisions.",
+        "copyright": "All rights reserved."
+    },
+    "servicesPage": {
+        "heroTitle": "Our Services",
+        "heroDesc": "Comprehensive expert psychology, career mapping, and mental wellness tailored to your unique needs.",
+        "readyTitle": "Ready to Reveal Your Potential?",
+        "readyDesc": "Join us for a free discovery call to identify the right path for you or your loved ones.",
+        "cat1": "Academic & Career Guidance",
+        "cat1Desc": "Holistic support for every stage of academic and personal growth.",
+        "cat2": "Expert Mental Wellness",
+        "cat2Desc": "Clinical counseling to help you regain control, build resilience, and manage the pressures of daily life.",
+        "cat3": "Financial Wellness",
+        "cat3Desc": "A unique dual-approach service addressing the Psychology of Money and providing concrete Investment Planning.",
+        "cat4": "Parenting & Child Guidance",
+        "cat4Desc": "Guiding the guardians to help the child."
+    },
+    "aboutPage": {
+        "heroTitle": "Empowering Minds, Shaping Futures",
+        "heroDesc": "Decode Minds is a premier wellness and growth organization dedicated to bridging the gap between clinical psychology and practical life success.",
+        "orgTitle": "Our Mission",
+        "storyTitle": "The Decode Minds Story",
+        "p1": "Founded on the principle that 'A problem well-defined is half-solved,' Decode Minds was born in Nashik to provide a scientific alternative to traditional coaching. We believe that career confusion, emotional distress, and financial anxiety are often interlinked.",
+        "p2": "Our holistic approach ensures that we don't just treat the symptoms but address the underlying psychological patterns. Whether it's a student struggling with stream selection or a professional facing burnout, we use certified psychometric tools to map out a clear, scientific path forward.",
+        "p3": "Today, we stand as a trusted partner for families and individuals, helping them navigate life's most critical transitions with confidence and clarity.",
+        "startJourney": "Start Your Growth Journey",
+        "whyTitle": "What Sets Us Apart?",
+        "headquarters": "Headquarters",
+        "stat1": "Clients Helped",
+        "stat2": "Assessments Conducted",
+        "stat3": "Client Satisfaction",
+        "cred1": "Clinical Excellence",
+        "cred1Desc": "Led by certified psychologists, not just career coaches.",
+        "cred2": "Evidence-Based",
+        "cred2Desc": "Every recommendation is backed by psychometric data.",
+        "cred3": "360° Life Approach/Framework",
+        "cred3Desc": "Integrated support for mind, career, and wellness.",
+        "visionTitle": "Our Vision",
+        "visionDesc": "To pioneer a new standard in human potential—creating a world where every individual has access to expert psychological insights and data-driven career mapping, empowering them to transcend limitations and lead deeply fulfilling, purpose-driven lives.",
+        "founderTitle": "Decode Minds Team",
+        "founderName": "Licensed Psychologists & Certified Advisors",
+        "founderRole": "Lead Expert",
+        "founderBio": "With years of profound expertise in human psychology and advanced academic guidance, the Decode Minds team has empowered hundreds of individuals to decode their true potential. Our transformative methodology seamlessly integrates scientifically validated assessments with deeply empathetic, actionable life strategies—architecting a clear pathway from confusion to profound clarity and success.",
+        "founderPhilosophy": "We believe that every human mind is an intricate, unique code waiting to be deciphered. Our mission is to provide the precise key to unlocking that vast potential through a powerful fusion of cognitive science, strategy, and deep empathy.",
+        "badge1": "Certified Expert",
+        "badge2": "Academic Guide",
+        "badge3": "Clinical Expert"
+    },
+    "mobileAppPage": {
+        "comingSoon": "Coming Soon to iOS & Android",
+        "heroTitle": "Your Pocket Companion for Mental Wellness",
+        "heroDesc": "Take assessments, track your mood, and access personalized guidance anytime, anywhere.",
+        "downloadiOS": "Download for iOS",
+        "downloadAndroid": "Download for Android",
+        "featuresTitle": "Everything You Need in One App",
+        "featuresDesc": "Comprehensive tools designed to support your journey.",
+        "feedbackTitle": "Early Access Feedback",
+        "beFirst": "Be the First to Experience It",
+        "joinWaitlist": "Join our waitlist and get exclusive early access when we launch.",
+        "notifyMe": "Notify Me",
+        "emailPlaceholder": "Enter your email address"
+    },
+    "bookingPage": {
+        "heroTitle": "Book Your Free Discovery Call",
+        "heroDesc": "Take the first step towards clarity. Fill out the intake form below to help us understand your needs before we meet.",
+        "talkFirst": "Prefer to Talk First?",
+        "talkFirstDesc": "Feel free to reach out directly. We're here to answer any questions you may have."
+    },
+    "intakeForm": {
+        "title": "Decode Minds – Client Intake Form",
+        "desc": "Revealing your true potential. Please fill this out 24 hours before your scheduled Discovery Call.",
+        "s1Title": "Section 1: The Basics",
+        "fullName": "Full Name",
+        "age": "Age",
+        "location": "Location (City/State)",
+        "occupation": "Occupation / Student Class",
+        "whoFor": "Who is this counseling for?",
+        "s2Title": "Section 2: The Core Issue",
+        "primaryArea": "Which area do you primarily need help with?",
+        "s3Title": "Section 3: Specific Context",
+        "childAge": "Child's Exact Age",
+        "primaryConcern": "Primary concern",
+        "describeBehavior": "Briefly describe the behavior that concerns you most",
+        "educationLevel": "Current Education Level",
+        "biggestConfusion": "What is the biggest confusion right now?",
+        "aptitudePreviously": "Have you taken any aptitude test before?",
+        "currentState": "What represents your current state best?",
+        "howLongState": "How long have you been feeling this way?",
+        "goal": "What is your goal?",
+        "investmentPortfolio": "Do you currently have an investment portfolio?",
+        "status": "Relationship Status",
+        "relationshipGoal": "What is the primary goal of counseling?",
+        "s4Title": "Section 4: The 'Decode Minds' Readiness Check",
+        "commitmentScale": "On a scale of 1–10, how committed are you to taking action on your situation right now?",
+        "openToAssessments": "Are you open to taking scientific psychometric assessments to understand the root cause?",
+        "specificQuestions": "Any specific questions you want to ask the Counselor during the call?",
+        "acceptTerms": "I accept the Terms & Conditions and Privacy Policy",
+        "acceptTermsDesc": "By checking this box, you agree to our Terms of Service and Privacy Policy.",
+        "submit": "Submit Intake Form",
+        "success": "Booking request sent successfully! We will contact you shortly.",
+        "error": "Failed to send booking request. Please try again or contact us directly."
+    },
+    "career": {
+        "title": "Decode Minds — Career Counselling for Students, Graduates & Professionals",
+        "meta": "Move beyond marks and trends with Decode Minds' empathetic, data-driven career counselling and psychometric career assessment.",
+        "heroTag": "Career Counselling",
+        "heroTitle1": "Decode Your",
+        "heroTitleHighlight": "Potential",
+        "heroTitle2": "Design Your Future",
+        "heroDesc": "Moving beyond marks and trends. Experience India's most empathetic, data-driven career mapping powered by the best psychometric career assessment tests.",
+        "processTag": "Our Process",
+        "processTitle": "How It Works",
+        "processDesc": "A clean, science-backed journey from confusion to clarity — in four structured phases.",
+        "phases": {
+            "1": {
+                "title": "Multi-Dimensional Assessment",
+                "points": {
+                    "1": "Completion of our proprietary test inventory by parent and student",
+                    "2": "Measures cognitive aptitude 'engine' plus core interest areas"
+                }
+            },
+            "2": {
+                "title": "The Perception Gap Analysis",
+                "points": {
+                    "1": "Compares parent observations with student self-reported expectations",
+                    "2": "Identifies alignment and divergence between home and student reality"
+                }
+            },
+            "3": {
+                "title": "The Expert Deep-Dive",
+                "points": {
+                    "1": "Personal consultation session with a certified expert counselor",
+                    "2": "Evaluates personality traits, lifestyle fit, and emotional resilience"
+                }
+            },
+            "4": {
+                "title": "Your Master Roadmap",
+                "points": {
+                    "1": "Delivery of a comprehensive, scientific assessment report",
+                    "2": "Provides a permanent guide for stream selection and college shortlisting"
+                }
+            }
+        },
+        "whyTag": "Why Decode Minds?",
+        "whyTitle": "Why Decode Minds?",
+        "whyDesc": "Most career platforms rely on a single automated test. At Decode Minds, we believe a career is a human journey, not a data point.",
+        "whyUs": {
+            "1": {
+                "title": "Led by Clinical Expertise",
+                "points": {
+                    "1": "Sessions led by certified expert psychologists, not sales/marketing consultants",
+                    "2": "Integrates psychological and behavioral science to ensure long-term professional fit"
+                }
+            },
+            "2": {
+                "title": "The Parent-Student Synergy",
+                "points": {
+                    "1": "Recognizes that in India, career choices are collaborative family decisions",
+                    "2": "Uses a dedicated Perception Gap Analysis to align both perspectives objectively"
+                }
+            },
+            "3": {
+                "title": "Beyond Simple Interests",
+                "points": {
+                    "1": "Moves past basic interest surveys that only look at superficial likes",
+                    "2": "Maps RIASEC Interests directly against five critical Cognitive Aptitudes"
+                }
+            },
+            "4": {
+                "title": "Pan-India Digital Counseling",
+                "points": {
+                    "1": "Provides secure and seamless digital counselling for all regions of India",
+                    "2": "Allows scheduling from home using a safe, encrypted web portal"
+                }
+            },
+            "5": {
+                "title": "A Holistic Safety Net",
+                "points": {
+                    "1": "Screens for early signs of academic burnout and exam performance anxiety",
+                    "2": "Prepares students with stress management tools for demanding environments"
+                }
+            }
+        },
+        "specializationTag": "Wherever You Are in Life, We Have a Path for You",
+        "specializationTitle1": "Wherever You Are in Life,",
+        "specializationTitle2": "We Have a Path for You",
+        "modules": {
+            "1": {
+                "tag": "Class 8–10",
+                "title": "Stream Selection",
+                "desc": "Build the right foundation. Decide between PCM, PCB, Commerce, and Humanities with data, not guesswork.",
+                "points": {
+                    "1": "Psychometric stream mapping",
+                    "2": "Aptitude vs. interest alignment",
+                    "3": "Parent-student synergy report"
+                }
+            },
+            "2": {
+                "tag": "Class 11–12",
+                "title": "Career Launch",
+                "desc": "Navigate the transition from school to college. Shortlist courses and prepare for the emotional demands of competitive exams.",
+                "points": {
+                    "1": "College shortlisting strategy",
+                    "2": "Entrance exam readiness",
+                    "3": "Emotional resilience coaching"
+                }
+            },
+            "3": {
+                "tag": "College / UG",
+                "title": "Higher Education & Early Career",
+                "desc": "Map your path post-graduation. Specialization checks and transitioning from campus to corporate life.",
+                "points": {
+                    "1": "Graduation & Post-Graduation strategy",
+                    "2": "Specialization Checks",
+                    "3": "Campus to Corporate Transition"
+                }
+            },
+            "4": {
+                "tag": "Working Professionals",
+                "title": "Professional Pivot",
+                "desc": "For those seeking a mid-career shift or greater clarity based on their evolving psychological profile.",
+                "points": {
+                    "1": "Career transition mapping",
+                    "2": "Higher education guidance",
+                    "3": "Professional personality deep-dive"
+                }
+            }
+        },
+        "frameworkTag": "The RIASEC × Aptitude Sweet Spot",
+        "frameworkTitle": "The RIASEC × Aptitude Sweet Spot",
+        "frameworkDesc": "We map your RIASEC Interests against five Cognitive Aptitudes — Numerical, Verbal, Spatial, Logical, and Organizational — to find careers where you will naturally excel, not just enjoy.",
+        "trusts": {
+            "1": "Students Guided",
+            "2": "Cities Served",
+            "3": "Client Satisfaction",
+            "4": "Scientific Reports Delivered"
+        },
+        "faqTitle": "Career Counselling FAQs",
+        "faq": {
+            "1": {
+                "q": "What is psychometric career counselling?",
+                "a": "Psychometric career counselling uses scientifically validated psychological tests — such as RIASEC Interest Inventories and Cognitive Aptitude Assessments — to objectively measure your strengths, interests, and personality traits. A trained psychologist then interprets the results to recommend the most suitable career paths for you, going far beyond a simple self-reported quiz."
+            },
+            "2": {
+                "q": "Who is career counselling for?",
+                "a": "Career counselling at Decode Minds is designed for: students in Class 8–10 (stream selection), Class 11–12 (college and entrance exam planning), graduates (job vs higher education decisions), and working professionals seeking a career change or clarity about their growth path."
+            },
+            "3": {
+                "q": "How is Decode Minds different from other career counselling services in India?",
+                "a": "Unlike platforms that rely on a single automated test, Decode Minds uses a 4-phase process: Multi-Dimensional Assessment → Perception Gap Analysis (parent vs student comparison) → Expert Deep-Dive consultation → Master Roadmap report. Our sessions are led by qualified psychologists, not consultants."
+            },
+            "4": {
+                "q": "How long does a career counselling session take?",
+                "a": "The complete Decode Minds career counselling programme typically spans around 1 weeks and includes: online psychometric test completion (45–60 min), a parent parallel assessment, 45 - 60 minute Expert consultation session, and delivery of the comprehensive career report."
+            },
+            "5": {
+                "q": "Can I get online career counselling from Decode Minds?",
+                "a": "Yes. Decode Minds offers fully online career counselling sessions accessible from anywhere in India — including Mumbai, Pune, Delhi, Bengaluru, Hyderabad, and beyond. All sessions are conducted via a secure, encrypted video platform."
+            }
+        },
+        "ctaTitle1": "Your Mind is a Puzzle.",
+        "ctaTitleHighlight": "Let's Decode It Together.",
+        "ctaTitle2": "",
+        "ctaDesc": "Don't let your potential go untapped. Join hundreds of students across India who have found their 'True Potential' with Decode Minds."
+    },
+    "wellness": {
+        "metaTitle": "Mental Wellness Counselling — CBT, Stress & Anxiety Therapy | Decode Minds",
+        "metaDescription": "Expert clinical mental wellness counselling at Decode Minds. We use Cognitive Behavioral Therapy (CBT) and holistic psychological support to help you manage anxiety, depression, anger, and relationship challenges across India.",
+        "phaseLabel": "Phase",
+        "corePillarsTag": "Core Pillars",
+        "corePillarsTitle": "Comprehensive Wellness Support",
+        "clinicalPhilosophyTag": "Our Clinical Philosophy",
+        "clinicalPhilosophyTitle": "Integrated Cognitive Behavioral Therapy",
+        "clinicalPhilosophyDesc": "We utilize scientifically matched strategies customized for your unique mental landscape. Rather than just offering a listening ear, we map out sustainable coping mechanisms and long-term emotional intelligence skills.",
+        "aptitudeChips": {
+            "1": "Stress Management",
+            "2": "Anger Control",
+            "3": "Anxiety Reduction",
+            "4": "Behavioral Adjustment",
+            "5": "Emotional Agility"
+        },
+        "getStarted": "Get Started",
+        "chatWhatsApp": "Chat on WhatsApp",
+        "faqTitle": "Mental Wellness FAQs",
+        "noObligation": "No obligation",
+        "confidential": "100% Confidential",
+        "panIndia": "Available Pan-India",
+        "phases": {
+            "1": {
+                "title": "The Discovery Session",
+                "points": {
+                    "1": "Provides a confidential, judgment-free initial consultation",
+                    "2": "Focuses on identifying core 'mental knots' and emotional landscapes"
+                }
+            },
+            "2": {
+                "title": "Clinical Root Cause Analysis",
+                "points": {
+                    "1": "Uses specialized psychometric tools to identify root causes instead of treating symptoms",
+                    "2": "Uncovers underlying psychological patterns causing ongoing distress"
+                }
+            },
+            "3": {
+                "title": "Actionable Strategy",
+                "points": {
+                    "1": "Provides highly structured, proactive Cognitive Behavioral Techniques (CBT)",
+                    "2": "Equips you with actionable frameworks to build immediate resilience"
+                }
+            },
+            "4": {
+                "title": "Sustainable Growth",
+                "points": {
+                    "1": "Monitors ongoing progress to maintain long-term emotional equilibrium",
+                    "2": "Assists you in consistently advancing toward your true potential"
+                }
+            }
+        },
+        "whyUs": {
+            "1": {
+                "title": "Led by Clinical Expertise",
+                "points": {
+                    "1": "Sessions led by certified expert psychologists, not sales/marketing coaches",
+                    "2": "Relies on data-backed, evidence-based methodologies instead of toxic positivity"
+                }
+            },
+            "2": {
+                "title": "Deep Empathy",
+                "points": {
+                    "1": "Provides a safe, non-judgmental, and highly confidential environment",
+                    "2": "Validates your struggles while navigating your healing journey with care"
+                }
+            },
+            "3": {
+                "title": "Systemic Approach",
+                "points": {
+                    "1": "Analyzes personal, career, and household environments to see the full picture",
+                    "2": "Provides holistic and systemic coping solutions rather than isolated advice"
+                }
+            },
+            "4": {
+                "title": "Pan-India Access",
+                "points": {
+                    "1": "Provides high-quality professional clinical counselling anywhere in India",
+                    "2": "Conducted via seamless, secure online therapy video channels"
+                }
+            },
+            "5": {
+                "title": "Absolute Confidentiality",
+                "points": {
+                    "1": "Secures all assessments, sessions, and records with advanced privacy controls",
+                    "2": "Follows strict ethical compliance and therapist-client privilege rules"
+                }
+            }
+        },
+        "modules": {
+            "1": {
+                "tag": "Individual Care",
+                "title": "Expert Mental Wellness",
+                "desc": "Reclaim your peace of mind. We tackle clinical challenges using structured, evidence-based psychological interventions.",
+                "points": {
+                    "1": "Stress & Anxiety Management",
+                    "2": "Depression Counselling",
+                    "3": "Cognitive Behavioral Techniques"
+                }
+            },
+            "2": {
+                "tag": "Personal Growth",
+                "title": "Emotional & Social Wellness",
+                "desc": "Build emotional fortitude. Learn to navigate complex social dynamics and forge a stronger, more resilient self-identity.",
+                "points": {
+                    "1": "Anger Management",
+                    "2": "Overcoming Social Phobia",
+                    "3": "Building Resilience & Self-Esteem"
+                }
+            },
+            "3": {
+                "tag": "Couples & Families",
+                "title": "Relationship Harmony",
+                "desc": "Restore broken bonds and build foundational trust. We guide couples and families through conflict toward profound understanding.",
+                "points": {
+                    "1": "Pre-Marital Compatibility",
+                    "2": "Marital Counselling",
+                    "3": "Family Conflict Resolution"
+                }
+            },
+            "4": {
+                "tag": "Maternal Care",
+                "title": "Pre & Post Maternity Wellness",
+                "desc": "Navigating the emotional shifts of parenthood. Dedicated support for anxiety, depression, and well-being before and after birth.",
+                "points": {
+                    "1": "Postpartum Depression Support",
+                    "2": "Pregnancy Anxiety Management",
+                    "3": "Transitioning to Motherhood"
+                }
+            }
+        },
+        "faq": {
+            "1": {
+                "q": "What types of mental health challenges do you address?",
+                "a": "We provide CBT and evidence-based counselling for stress management, anxiety, mild-to-moderate depression, social anxiety, anger control, emotional regulation, relationship challenges, and general lifestyle adjustments."
+            },
+            "2": {
+                "q": "What is Cognitive Behavioral Therapy (CBT)?",
+                "a": "CBT is a highly structured, goal-oriented talk therapy that helps you identify and change negative or unhelpful thought and behavior patterns. It focuses on practical problem-solving in the present, equipping you with actionable coping skills."
+            },
+            "3": {
+                "q": "Is online therapy as effective as in-person therapy?",
+                "a": "Yes. Numerous international clinical studies confirm that online video therapy generates identical treatment outcomes for anxiety, depression, and stress management as traditional in-person clinical consultations."
+            },
+            "4": {
+                "q": "Are the sessions confidential?",
+                "a": "Absolutely. Confidentiality is the cornerstone of psychological practice. All information shared during sessions and via assessments is strictly protected and bound by strict ethical standards of professional psychologist-client privilege."
+            },
+            "5": {
+                "q": "How do I start counselling with Decode Minds?",
+                "a": "You start by booking a free 15-minute discovery call through our website. During this call, our psychologist understands your concerns and helps match you with the right support or counseling roadmap."
+            }
+        }
+    },
+    "mental": {
+        "heroTag": "Compassionate Digital Care",
+        "heroTitle": "Find Your Center, Regain Control",
+        "heroDesc": "Expert clinical support for anxiety, depression, and relationship distress. Healing is a journey, and you don't have to walk it alone.",
+        "signsTag": "Recognize the Signs",
+        "signsTitle": "When to Seek Help",
+        "signsDesc": "Don't ignore the quiet signs of distress.",
+        "conditionsTag": "What We Treat",
+        "conditionsTitle": "Specialized Clinical Focus",
+        "conditionsDesc": "Our psychologists are trained to help you navigate and overcome severe emotional blockers.",
+        "ctaTitle": "Ready to Start Healing?",
+        "ctaDesc": "Join hundreds of individuals finding peace and clarity through our clinical methodology."
+    },
+    "parenting": {
+        "heroTag": "Child & Family Guidance",
+        "heroTitle": "Nurturing Growth, Building Resilience",
+        "heroDesc": "Expert guidance for parents to foster emotional intelligence, positive behavior, and a secure environment for adolescents and young adults.",
+        "modulesTag": "Development Stages",
+        "modulesTitle": "Tailored Support for Every Stage",
+        "phases": {
+            "1": {
+                "title": "Parent Consultation",
+                "points": {
+                    "1": "Judgment-free dialogue to understand underlying household dynamics",
+                    "2": "Focuses on identifying behavioral patterns, academic struggles, and parenting concerns"
+                }
+            },
+            "2": {
+                "title": "Child Assessment",
+                "points": {
+                    "1": "Gentle and age-appropriate interactions tailored to the child's comfort",
+                    "2": "Scientific psychometric evaluations to map emotional milestones and anxiety root causes"
+                }
+            },
+            "3": {
+                "title": "Bridge Building",
+                "points": {
+                    "1": "Reconciles the child's inner perspective with realistic parental expectations",
+                    "2": "Develops customized communication systems to foster a cooperative home environment"
+                }
+            },
+            "4": {
+                "title": "Structured Support",
+                "points": {
+                    "1": "Equips parents with actionable positive reinforcement and boundary-setting strategies",
+                    "2": "Focuses on nurturing long-term emotional intelligence and self-regulation in children"
+                }
+            }
+        },
+        "whyUs": {
+            "1": {
+                "title": "Family-Centric Approach",
+                "desc": "We believe the environment shapes the child. By guiding the guardians alongside the child, we ensure holistic and sustainable behavioral changes."
+            },
+            "2": {
+                "title": "Empathetic Coaching",
+                "desc": "Parenting is challenging. We provide a profoundly safe space free of judgment, acknowledging the difficulties and celebrating small victories."
+            },
+            "3": {
+                "title": "Clinical Frameworks",
+                "desc": "Relying on established child psychology and cognitive behavioral techniques, we offer scientifically backed strategies rather than generic advice."
+            }
+        },
+        "modules": {
+            "1": {
+                "tag": "For Guardians",
+                "title": "Parenting & Developmental Coaching",
+                "desc": "Equipping you with the right tools to navigate the complex journey of raising a resilient, emotionally secure child.",
+                "points": {
+                    "1": "Guidance on positive reinforcement",
+                    "2": "Handling tantrums effectively",
+                    "3": "Ensuring key emotional milestones"
+                }
+            },
+            "2": {
+                "tag": "For the Child",
+                "title": "Child Guidance & Behavior",
+                "desc": "Helping children understand their emotions, channel their energy productively, and build strong foundations.",
+                "points": {
+                    "1": "Focus and discipline",
+                    "2": "Building social confidence",
+                    "3": "Nurturing Emotional Intelligence"
+                }
+            },
+            "3": {
+                "tag": "Ages 1-5",
+                "title": "Early Childhood Development",
+                "desc": "Foundational behavioral support and developmental milestone assessments for early years.",
+                "points": {
+                    "1": "Developmental milestone assessment",
+                    "2": "Play therapy & behavior foundations",
+                    "3": "Positive parenting coaching"
+                }
+            },
+            "4": {
+                "tag": "Ages 6-12",
+                "title": "Primary School Support",
+                "desc": "Navigating early academic challenges and establishing core emotional intelligence.",
+                "points": {
+                    "1": "Emotional Intelligence (EQ) for kids",
+                    "2": "Academic interest exploration",
+                    "3": "Social skills building"
+                }
+            }
+        },
+        "faq": {
+            "1": {
+                "q": "What is parenting and child guidance counselling?",
+                "a": "Parenting counselling is a supportive, research-backed guidance process that helps parents understand their child's developmental and emotional needs. It equips guardians with techniques to manage behavioral concerns, handle electronic screen addiction, establish boundaries, and reduce academic test stress in children aged 1–18."
+            },
+            "2": {
+                "q": "Do you counsel the parent, the child, or both?",
+                "a": "We believe in a systemic, family-centric approach. Depending on the child's age, sessions may involve parents alone, children alone, or joint sessions to address communication gaps and build a cooperative home environment."
+            },
+            "3": {
+                "q": "What types of child behavior concerns do you address?",
+                "a": "We address tantrums, screen/gaming addiction, academic exam anxiety, social isolation, ADHD/attention issues, school refusal behavior, aggression, sibling rivalry, and developmental adjustments."
+            },
+            "4": {
+                "q": "Is child counselling effective online?",
+                "a": "Yes. For younger children, counselling often focuses heavily on coaching parents in positive parenting strategies, which is extremely effective online. For older children and adolescents, online video counselling provides a comfortable, private format they respond very well to."
+            },
+            "5": {
+                "q": "How many sessions are typically required?",
+                "a": "Every family is unique. We start with a 15-minute discovery call, followed by a comprehensive assessment session. We then develop a customized 4-session or 8-session workspace depending on your family's needs."
+            }
+        },
+        "ctaTitle": "Empower Your Child's Future",
+        "ctaDesc": "Build a stronger foundation for your family"
+    },
+    "termsPage": {
+        "title": "Terms & Consent",
+        "agreementTitle": "Client Service Agreement & Informed Consent",
+        "disclaimerTitle": "Financial Guidance & Psychology Disclaimer"
+    },
+    "notFound": {
+        "title": "404",
+        "message": "Oops! Page not found"
+    },
+    "privacyPage": {
+        "pageTitle": "Privacy Policy | Decode Minds — How We Protect Your Data",
+        "pageDescription": "Read Decode Minds' privacy policy to understand how we collect, use, and protect your personal information. Your trust and confidentiality are our top priorities.",
+        "title": "Privacy Policy",
+        "subtitle": "Your privacy and trust are our top priorities. Here's how we protect and manage your personal data.",
+        "section1Title": "1. Information We Collect",
+        "section1Desc": "We collect information that you provide directly to us, including your name, email address, and assessment responses. This information is used to provide you with personalized services and track your progress over time.",
+        "section2Title": "2. How We Use Your Information",
+        "section2Desc": "Your information is used to:",
+        "section2List1": "Provide and maintain our services",
+        "section2List2": "Generate personalized reports",
+        "section2List3": "Track your progress",
+        "section2List4": "Communicate with you",
+        "section2List5": "Improve user experience",
+        "section3Title": "3. Data Security",
+        "section3Desc": "We implement appropriate security measures to protect your personal information. All data is encrypted and stored securely. We do not share your personal information with third parties without your explicit consent.",
+        "section4Title": "4. Your Rights",
+        "section4Desc": "You have the right to:",
+        "section4List1": "Access your personal data",
+        "section4List2": "Request correction of data",
+        "section4List3": "Request deletion of account",
+        "section4List4": "Opt-out of communications",
+        "section4List5": "Export your data",
+        "section5Title": "5. Children's Privacy",
+        "section5Desc": "Our services are designed for use by parents and guardians on behalf of children. We take special care to protect children's privacy and comply with applicable children's privacy laws.",
+        "section6Title": "6. Contact Us",
+        "section6Desc": "If you have any questions about this Privacy Policy, please contact us at:"
+    },
+    "seo": {
+        "title": "Decode Minds — Expert Psychology, Career Counselling & Mental Wellness in India",
+        "description": "Decode Minds offers expert psychology, career counselling, mental wellness and parenting guidance from Nashik, India. Book your free discovery call to reveal your true potential.",
+        "keywords": "clinical psychologist India, career guidance India, student counseling Nashik, career counseling Pune, child psychologist India, parenting counseling, adolescent counseling, psychometric testing India, exam anxiety counseling, depression counseling India, anxiety management, financial psychology India, money mindset coaching, investment planning India, relationship counseling, family counseling, pre marital counseling, child development counseling, study abroad guidance, career mapping India",
+        "ogTitle": "Decode Minds — Expert Psychology, Career Counselling & Mental Wellness in India",
+        "ogDescription": "Expert mental wellness, career guidance and parenting support for students, families and professionals across India.",
+        "twitterTitle": "Best Psychology & Career Guidance Services in India",
+        "twitterDescription": "Student counseling, mental wellness, parenting support & financial psychology services from Nashik & Pune serving clients across India."
+    }
+}

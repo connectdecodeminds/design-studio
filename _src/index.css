@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 200 40% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 40% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 40% 18%;
+
+    --primary: 174 65% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 32 85% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 15% 96%;
+    --muted-foreground: 200 20% 45%;
+
+    --accent: 270 45% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 15% 88%;
+    --input: 200 15% 88%;
+    --ring: 174 65% 45%;
+
+    --radius: 1rem;
+
+    /* Custom brand colors */
+    --teal: 174 65% 45%;
+    --orange: 32 85% 55%;
+    --purple: 270 45% 35%;
+    --soft-teal: 174 40% 95%;
+    --soft-orange: 32 70% 95%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(174 65% 45%) 0%, hsl(32 85% 55%) 100%);
+    --gradient-teal: linear-gradient(135deg, hsl(174 65% 45%) 0%, hsl(270 45% 35%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(174 40% 95%) 0%, hsl(32 70% 95%) 100%);
+
+    /* Shadows - Made more subtle and diffuse */
+    --shadow-card: 0 10px 40px -10px hsl(200 20% 50% / 0.12);
+    --shadow-button: 0 4px 14px -2px hsl(174 65% 45% / 0.35);
+    --shadow-elevated: 0 20px 50px -12px hsl(200 20% 50% / 0.18);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 174 65% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 40% 95%;
+    --sidebar-accent-foreground: 270 45% 35%;
+    --sidebar-border: 200 20% 90%;
+    --sidebar-ring: 174 65% 45%;
+  }
+
+  .dark {
+    --background: 200 40% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 200 35% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 200 35% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 174 65% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 32 85% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 30% 18%;
+    --muted-foreground: 200 15% 65%;
+
+    --accent: 270 40% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 30% 22%;
+    --input: 200 30% 22%;
+    --ring: 174 65% 50%;
+
+    --teal: 174 65% 50%;
+    --orange: 32 85% 60%;
+    --purple: 270 40% 45%;
+    --soft-teal: 174 40% 15%;
+    --soft-orange: 32 40% 15%;
+
+    --sidebar-background: 270 30% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 174 65% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 30% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 270 30% 22%;
+    --sidebar-ring: 174 65% 50%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    /* Space for the fixed header */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+    @apply text-accent;
+  }
+}
+
+@layer components {
+
+  /* Website buttons - solid, natural look with premium hover */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-semibold transition-all duration-300 hover:bg-primary/90 hover:shadow-button hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground font-semibold transition-all duration-300 hover:bg-secondary/90 hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground font-semibold transition-all duration-300 hover:bg-accent/90 hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  /* Mobile app specific gradient buttons (kept separate) */
+  .app-btn-gradient {
+    background: var(--gradient-primary);
+    @apply text-white font-semibold shadow-sm transition-all duration-300 hover:shadow-md hover:scale-[1.02];
+  }
+
+  .app-btn-teal {
+    background: var(--gradient-teal);
+    @apply text-white font-semibold shadow-sm transition-all duration-300 hover:shadow-md;
+  }
+
+  .card-elevated {
+    box-shadow: var(--shadow-card);
+    @apply bg-card rounded-2xl transition-all duration-300 hover:shadow-elevated;
+  }
+
+  .text-highlight {
+    @apply text-primary font-bold;
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Mobile app showcase container */
+  .app-showcase {
+    @apply bg-gradient-to-br from-soft-teal via-background to-soft-orange;
+  }
+
+  .likert-agree {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .likert-neutral {
+    @apply bg-muted text-accent;
+  }
+
+  .likert-disagree {
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-black/70 backdrop-blur-md border border-white/10;
+  }
+
+  /* Section Reveal */
+  .reveal {
+    @apply opacity-0 translate-y-8 transition-all duration-1000 ease-out;
+  }
+
+  .reveal.active {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+@layer utilities {
+
+  /* Utility for fitting sections to window height */
+  .section-fit {
+    @apply min-h-screen flex items-center py-12 md:py-16;
+  }
+
+  .snap-container {
+    scroll-snap-type: y proximity;
+    overflow-y: auto;
+    height: 100vh;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Disable snap on mobile for better UX */
+  @media (max-width: 768px) {
+    .snap-container {
+      scroll-snap-type: none;
+      height: auto;
+      overflow-y: visible;
+    }
+  }
+
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Premium Scrollbar Customizer */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.6);
+  }
+}

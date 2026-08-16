@@ -233,8 +233,8 @@ export default function ParentingGuidance() {
     return (
         <div className="min-h-screen bg-background flex flex-col font-sans selection:bg-primary/20">
             <Helmet>
-                <title>Parenting &amp; Child Guidance | Decode Minds</title>
-                <meta name="description" content="Guiding the guardians to help the child. Expert parenting coaching and child behavioral guidance." />
+                <title>{t("parenting.metaTitle", "Parenting & Child Guidance | Decode Minds")}</title>
+                <meta name="description" content={t("parenting.metaDescription", "Guiding the guardians to help the child. Expert parenting coaching and child behavioral guidance.")} />
                 <script type="application/ld+json">{JSON.stringify(parentingBreadcrumb)}</script>
                 <script type="application/ld+json">{JSON.stringify(parentingFaqSchema)}</script>
             </Helmet>
@@ -363,10 +363,10 @@ export default function ParentingGuidance() {
                     <div className="container mx-auto px-4">
                         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20 space-y-4">
                             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent/10 rounded-full text-accent text-xs font-bold uppercase tracking-widest">
-                                The Process
+                                {t("parenting.processTag", "The Process")}
                             </div>
                             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-accent leading-tight">
-                                Healing Step-by-Step
+                                {t("parenting.processTitle", "Healing Step-by-Step")}
                             </h2>
                             <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
                         </div>
@@ -417,17 +417,24 @@ export default function ParentingGuidance() {
                         <div className="max-w-5xl mx-auto text-center space-y-8">
                             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-white/80 text-sm font-semibold border border-white/10">
                                 <Shield className="w-4 h-4" />
-                                Our Clinical Philosophy
+                                {t("parenting.clinicalPhilosophyTag", "Our Clinical Philosophy")}
                             </div>
                             <h2 className="font-serif text-3xl md:text-4xl font-bold text-white leading-tight">
-                                Integrated Family Intelligence
+                                {t("parenting.clinicalPhilosophyTitle", "Integrated Family Intelligence")}
                             </h2>
                             <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
-                                A child's emotional landscape is directly influenced by their environment. We don't isolate the child; we connect their behaviors to familial dynamics, providing <strong className="text-primary">unified, systemic solutions</strong>.
+                                {t("parenting.clinicalPhilosophyDescMain", "A child's emotional landscape is directly influenced by their environment. We don't isolate the child; we connect their behaviors to familial dynamics, providing ")}
+                                <strong className="text-primary">{t("parenting.clinicalPhilosophyDescHighlight", "unified, systemic solutions")}</strong>{t("parenting.clinicalPhilosophyDescSuffix", ".")}
                             </p>
 
                             <div className="flex flex-wrap justify-center gap-3 pt-2">
-                                {["Positive Reinforcement", "Active Listening", "Behavioral Boundaries", "Emotional Validation", "Collaborative Problem Solving"].map((apt, i) => (
+                                {[
+                                    t("parenting.aptitudeChips.1", "Positive Reinforcement"),
+                                    t("parenting.aptitudeChips.2", "Active Listening"),
+                                    t("parenting.aptitudeChips.3", "Behavioral Boundaries"),
+                                    t("parenting.aptitudeChips.4", "Emotional Validation"),
+                                    t("parenting.aptitudeChips.5", "Collaborative Problem Solving")
+                                ].map((apt, i) => (
                                     <span
                                         key={i}
                                         className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-full text-white text-sm font-semibold hover:bg-primary/30 hover:border-primary/50 transition-all cursor-default"
@@ -445,7 +452,7 @@ export default function ParentingGuidance() {
                     <div className="container mx-auto px-4">
                         <div className="max-w-3xl mx-auto">
                             <h2 className="font-serif text-3xl font-bold text-accent mb-10 text-center">
-                                Parenting &amp; Child Guidance FAQs
+                                {t("parenting.faqTitle", "Parenting & Child Guidance FAQs")}
                             </h2>
                             <div className="space-y-6">
                                 {parentingFaqData.map(qa => (

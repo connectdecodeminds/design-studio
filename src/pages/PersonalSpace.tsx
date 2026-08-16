@@ -32,18 +32,18 @@ export default function PersonalSpace() {
     const navigate = useNavigate();
     const { toast } = useToast();
 
-    // Check authentication on mount
-    useEffect(() => {
-        const isAuthenticated = localStorage.getItem("isAuthenticated");
-        if (!isAuthenticated) {
-            toast({
-                title: "Authentication Required",
-                description: "Please login to access Personal Space",
-                variant: "destructive",
-            });
-            navigate("/login");
-        }
-    }, [navigate, toast]);
+    // Authentication check temporarily disabled
+    // useEffect(() => {
+    //     const isAuthenticated = localStorage.getItem("isAuthenticated");
+    //     if (!isAuthenticated) {
+    //         toast({
+    //             title: "Authentication Required",
+    //             description: "Please login to access Personal Space",
+    //             variant: "destructive",
+    //         });
+    //         navigate("/login");
+    //     }
+    // }, [navigate, toast]);
 
     const handleLogout = () => {
         localStorage.removeItem("isAuthenticated");
@@ -87,8 +87,8 @@ export default function PersonalSpace() {
                 <div className="absolute bottom-0 left-0 w-1/4 h-1/2 bg-gradient-to-tr from-primary/5 to-transparent -z-10 rounded-full blur-3xl" />
 
                 <div className="container mx-auto px-4 relative z-10">
-                    {/* Logout Button - Top Right */}
-                    <div className="absolute top-0 right-4 md:right-8">
+                    {/* Logout Button - Hidden per user request */}
+                    {/* <div className="absolute top-0 right-4 md:right-8">
                         <Button
                             onClick={handleLogout}
                             variant="outline"
@@ -98,7 +98,7 @@ export default function PersonalSpace() {
                             <LogOut className="w-4 h-4 mr-2" />
                             {language === 'hi' ? 'लॉग आउट' : 'Logout'}
                         </Button>
-                    </div>
+                    </div> */}
 
                     <div className="text-center max-w-4xl mx-auto">
                         <div className="inline-block mb-4 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-primary/20 text-primary text-sm font-semibold shadow-sm animate-fade-in">

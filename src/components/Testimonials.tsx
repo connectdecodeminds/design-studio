@@ -34,10 +34,10 @@ export function Testimonials() {
             <div className="container mx-auto px-4">
                 <div className="max-w-4xl mx-auto text-center mb-16">
                     <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-accent">
-                        {t("testimonials.title")}
+                        {t("testimonials.title", "Stories of Change")}
                     </h2>
                     <p className="text-lg text-muted-foreground leading-relaxed">
-                        {t("testimonials.subtitle")}
+                        {t("testimonials.subtitle", "Hear from students and families who found their path.")}
                     </p>
                 </div>
 
